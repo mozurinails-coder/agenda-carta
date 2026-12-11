@@ -1,923 +1,1307 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MOZURI NAILS · Agenda y Carta</title>
-  <style>
-    :root {
-      --slate: #2c4257;
-      --slate-dark: #1d2d3c;
-      --slate-soft: #eef3f7;
-      --gold: #c8a96e;
-      --gold-light: #e5d2a7;
-      --bg: #f8f6f2;
-      --card: #ffffff;
-      --text: #1f2933;
-      --muted: #5f6d7b;
-      --border: #dfd7c8;
-      --accent-bg: #fbf7ee;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      min-height: 100vh;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    /* Motivo sutil de nubes asiáticas Kumo en fondo */
-    .kumo-bg {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0.08;
-      z-index: 0;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='120' viewBox='0 0 220 120'%3E%3Cpath d='M25 85 C25 60, 55 52, 70 68 C78 42, 118 40, 128 65 C145 50, 178 58, 182 82 C195 82, 205 90, 205 98 L15 98 C15 90, 20 85, 25 85 Z' fill='none' stroke='%232c4257' stroke-width='2.2'/%3E%3Cpath d='M42 84 C45 72, 62 70, 68 80 C76 62, 104 62, 112 78 C126 68, 152 72, 158 84' fill='none' stroke='%23c8a96e' stroke-width='1.8'/%3E%3C/svg%3E");
-      background-size: 220px 120px;
-    }
-
-    .container {
-      position: relative;
-      z-index: 1;
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 20px 16px 64px;
-    }
-
-    header {
-      background: linear-gradient(135deg, var(--slate-dark), var(--slate));
-      color: #fff;
-      border-radius: 20px;
-      padding: 26px 22px;
-      border: 1px solid rgba(200, 169, 110, 0.45);
-      box-shadow: 0 12px 28px rgba(29, 45, 60, 0.14);
-      margin-bottom: 22px;
-    }
-
-    .header-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 10px;
-    }
-
-    .brand-tag {
-      font-size: 12px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--gold-light);
-      font-weight: 600;
-    }
-
-    h1 {
-      font-size: 30px;
-      letter-spacing: 3px;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .subtitle {
-      color: #dce5ed;
-      font-size: 14px;
-      margin-top: 4px;
-    }
-
-    .btn {
-      border: none;
-      border-radius: 12px;
-      padding: 11px 16px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-gold {
-      background: var(--gold);
-      color: var(--slate-dark);
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--gold-light);
-      border: 1px solid rgba(229, 210, 167, 0.55);
-      padding: 8px 13px;
-      font-size: 13px;
-    }
-
-    .btn-primary {
-      background: var(--slate);
-      color: #fff;
-    }
-
-    .btn-secondary {
-      background: var(--slate-soft);
-      color: var(--slate-dark);
-      border: 1px solid var(--border);
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
-      margin-bottom: 20px;
-      box-shadow: 0 6px 18px rgba(31, 41, 51, 0.04);
-    }
-
-    .section-title {
-      font-size: 18px;
-      color: var(--slate-dark);
-      margin-bottom: 4px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .section-note {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
-
-    /* Promos */
-    .promos-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-    }
-
-    .promo-card {
-      background: var(--accent-bg);
-      border: 1px solid var(--gold-light);
-      border-radius: 14px;
-      padding: 15px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .promo-badge {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--slate);
-      background: rgba(200, 169, 110, 0.25);
-      padding: 3px 8px;
-      border-radius: 999px;
-      align-self: flex-start;
-    }
-
-    .promo-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--slate-dark);
-    }
-
-    .promo-desc {
-      font-size: 13px;
-      color: var(--text);
-    }
-
-    .promo-price {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--slate);
-    }
-
-    /* Servicios */
-    .services-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 12px;
-    }
-
-    .service-item {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
-      background: #fff;
-    }
-
-    .service-item.selected {
-      border-color: var(--slate);
-      background: var(--slate-soft);
-    }
-
-    .service-name {
-      font-weight: 600;
-      font-size: 14px;
-      color: var(--slate-dark);
-    }
-
-    .service-meta {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .service-price {
-      font-weight: 700;
-      font-size: 14px;
-      color: var(--slate);
-      white-space: nowrap;
-    }
-
-    .extras-box {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 14px;
-      border: 1px dashed var(--gold);
-      background: #fffdf8;
-    }
-
-    .extras-box.disabled-box {
-      opacity: 0.55;
-      background: #f5f5f5;
-      border-style: solid;
-      border-color: #dcdcdc;
-    }
-
-    .extras-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--slate-dark);
-      margin-bottom: 4px;
-    }
-
-    .extras-hint {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .extras-options {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .check-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 13px;
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    .check-label input:disabled {
-      cursor: not-allowed;
-    }
-
-    /* Horarios */
-    .schedule-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .schedule-card {
-      background: var(--slate-soft);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 13px;
-    }
-
-    .schedule-card strong {
-      display: block;
-      color: var(--slate-dark);
-      margin-bottom: 2px;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .field label {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--slate-dark);
-    }
-
-    .field input,
-    .field select,
-    .field textarea {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 14px;
-      font-family: inherit;
-      background: #fff;
-      color: var(--text);
-    }
-
-    .summary-bar {
-      margin-top: 16px;
-      padding: 16px;
-      border-radius: 14px;
-      background: var(--slate-dark);
-      color: #fff;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .summary-total {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--gold-light);
-    }
-
-    .summary-sub {
-      font-size: 12px;
-      color: #dce5ed;
-    }
-
-    /* Modal PIN y Panel Admin */
-    .hidden {
-      display: none !important;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 24, 34, 0.65);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
-
-    .modal-box {
-      background: #fff;
-      border-radius: 18px;
-      padding: 24px;
-      width: 100%;
-      max-width: 380px;
-      text-align: center;
-      border: 1px solid var(--border);
-    }
-
-    .modal-box h3 {
-      color: var(--slate-dark);
-      margin-bottom: 6px;
-    }
-
-    .modal-box p {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .pin-input {
-      width: 100%;
-      text-align: center;
-      font-size: 22px;
-      letter-spacing: 8px;
-      padding: 10px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      margin-bottom: 14px;
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-    }
-
-    .admin-panel {
-      border: 2px solid var(--gold);
-      background: #fffdf8;
-    }
-
-    .admin-promo-row {
-      border: 1px solid var(--border);
-      background: #fff;
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--slate-dark);
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      z-index: 100;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOZURI NAILS | Estudio de Uñas &amp; Nail Art</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel (editorial asiático) y Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        logo: ['"Cinzel"', 'serif'],
+                    },
+                    colors: {
+                        rice: '#F5F6F7',
+                        mist: {
+                            50: '#F4F7F9',
+                            100: '#E5ECF2',
+                            200: '#CBD9E5',
+                            300: '#A5BDD3',
+                            400: '#88A2B9',
+                            500: '#5E7D9A',
+                            600: '#49647D',
+                        },
+                        ink: '#1C2329',
+                        gold: {
+                            300: '#D4C3A3',
+                            400: '#C4B08B',
+                            500: '#B39B73',
+                            600: '#967F59',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            background-color: #F5F6F7;
+            color: #1C2329;
+            -webkit-tap-highlight-color: transparent;
+            background-image: 
+                radial-gradient(circle at 12% 8%, rgba(136, 162, 185, 0.16) 0%, transparent 42%),
+                radial-gradient(circle at 88% 18%, rgba(94, 125, 154, 0.12) 0%, transparent 38%),
+                radial-gradient(circle at 50% 85%, rgba(179, 155, 115, 0.08) 0%, transparent 48%);
+            background-attachment: fixed;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glass-header {
+            background: rgba(245, 246, 247, 0.90);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        .watercolor-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.96) 0%, rgba(229,236,242,0.58) 100%);
+        }
+    </style>
 </head>
-<body>
-  <div class="kumo-bg" aria-hidden="true"></div>
+<body class="min-h-screen flex flex-col antialiased selection:bg-mist-200 selection:text-ink">
 
-  <div class="container">
-    <header>
-      <div class="header-top">
-        <span class="brand-tag">Estudio de Manicuría, Pedicura &amp; Cejas</span>
-        <button type="button" class="btn btn-outline" onclick="openPinModal()">Panel Admin</button>
-      </div>
-      <h1>MOZURI NAILS</h1>
-      <p class="subtitle">Nail Art y diseños 3D sin cargo adicional · Reservas directas por WhatsApp</p>
+    <!-- Toast de notificaciones en pantalla -->
+    <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden transition-all duration-300">
+        <div class="bg-ink text-white text-xs sm:text-sm font-medium px-5 py-3 rounded-full shadow-xl flex items-center gap-2 border border-mist-500/30">
+            <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+            <span id="toast-message">Mensaje</span>
+        </div>
+    </div>
+
+    <!-- Modal de PIN para Panel Admin -->
+    <div id="pin-modal" class="fixed inset-0 z-50 hidden bg-ink/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-xs w-full p-6 shadow-2xl border border-mist-200 text-center space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-mist-100 text-mist-600 mx-auto flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <div>
+                <h3 class="font-logo text-lg font-semibold text-ink">Panel MOZURI</h3>
+                <p class="text-xs text-slate-500 mt-1">Ingresá tu PIN de 6 dígitos para administrar turnos y promos</p>
+            </div>
+            <input type="password" id="admin-pin-input" maxlength="6" inputmode="numeric" placeholder="••••••"
+                onkeydown="if(event.key==='Enter') verifyAdminPin()"
+                class="w-full text-center tracking-[0.45em] text-lg font-semibold py-3 px-4 rounded-2xl bg-rice border border-mist-200 focus:outline-none focus:border-mist-500">
+            <div class="flex gap-2 pt-1">
+                <button type="button" onclick="closePinModal()" class="flex-1 py-2.5 rounded-xl text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors">Cancelar</button>
+                <button type="button" onclick="verifyAdminPin()" class="flex-1 py-2.5 rounded-xl text-xs font-medium text-white bg-ink hover:bg-mist-600 transition-colors">Entrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header con Emblema MOZURI NAILS -->
+    <header class="glass-header border-b border-mist-200/80">
+        <div class="max-w-xl mx-auto px-4 pt-5 pb-4 flex flex-col items-center text-center relative">
+            
+            <!-- Emblema Central Fiel al Logotipo -->
+            <div onclick="resetBookingFlow()" class="relative inline-flex flex-col items-center cursor-pointer group px-8 py-4 select-none">
+                <svg viewBox="0 0 300 135" class="absolute inset-0 w-full h-full pointer-events-none opacity-90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <radialGradient id="mistWashA" cx="46%" cy="46%" r="52%">
+                            <stop offset="0%" stop-color="#B6C6D4" stop-opacity="0.52"/>
+                            <stop offset="55%" stop-color="#CBD8E3" stop-opacity="0.25"/>
+                            <stop offset="100%" stop-color="#F5F6F7" stop-opacity="0"/>
+                        </radialGradient>
+                        <radialGradient id="mistWashB" cx="62%" cy="62%" r="48%">
+                            <stop offset="0%" stop-color="#9FB4C7" stop-opacity="0.38"/>
+                            <stop offset="65%" stop-color="#D7E2EB" stop-opacity="0.16"/>
+                            <stop offset="100%" stop-color="#F5F6F7" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+                    <ellipse cx="140" cy="60" rx="115" ry="50" fill="url(#mistWashA)"/>
+                    <ellipse cx="172" cy="82" rx="98" ry="42" fill="url(#mistWashB)"/>
+                </svg>
+
+                <div class="relative z-10 px-4 pt-3 pb-2">
+                    <svg viewBox="0 0 185 78" class="w-40 sm:w-44 h-auto absolute -left-5 -top-4 pointer-events-none transition-transform duration-500 group-hover:-translate-y-0.5" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16 49C8.5 49 4 44.2 4 38.2C4 33 7.8 29 13 28.4C13.6 22.8 18.2 18.6 24 18.6C25.3 18.6 26.5 18.8 27.6 19.2C30.2 11.4 37.6 6 46.4 6C56.8 6 65.4 13.6 66.8 23.6C68.6 22.9 70.6 22.5 72.8 22.5C81.2 22.5 88 29 88 37.2C88 38.6 87.8 40 87.4 41.2C93.5 39.2 100.8 40.5 106.5 45.2C111.5 49.4 117.5 51.2 124.5 49.5C131 47.9 138 49.5 144 53.5C149 56.8 156 57.2 162 54.5C156.5 59.5 148.5 60.5 141.5 57.2C135.2 54.2 128.5 53.5 121.8 55.2C113.5 57.3 105.5 55.2 98.8 50.2C94.2 46.8 88.5 46.2 83 48.5C78.5 50.4 73.5 51 68.5 51H21C17.8 51 16 50 16 49Z" fill="#5E7D9A"/>
+                        <path d="M35 26C35 20.8 39.4 16.5 44.8 16.5C49.6 16.5 53.5 20.2 53.5 24.8C53.5 28.6 50.4 31.8 46.5 31.8C43.4 31.8 40.8 29.4 40.8 26.4C40.8 24.1 42.6 22.2 44.9 22.2C46.6 22.2 48 23.5 48 25.1" stroke="#E6EEF5" stroke-width="1.45" stroke-linecap="round"/>
+                        <path d="M16 38.5C16 34.8 19.1 31.8 22.9 31.8C26.2 31.8 29 34.4 29 37.6C29 40.2 26.8 42.4 24.1 42.4C22 42.4 20.3 40.8 20.3 38.8" stroke="#E6EEF5" stroke-width="1.35" stroke-linecap="round"/>
+                        <path d="M64 36.5C64 32.5 67.4 29.2 71.6 29.2C75.2 29.2 78.2 32 78.2 35.5C78.2 38.4 75.8 40.8 72.8 40.8C70.5 40.8 68.6 39 68.6 36.8" stroke="#E6EEF5" stroke-width="1.35" stroke-linecap="round"/>
+                        <path d="M12 46.2H73C81 46.2 88.5 43.2 96 45.8C103.5 48.4 111 53.4 120.5 51.6C128.5 50.1 135.5 50.8 142.5 54.6" stroke="#E6EEF5" stroke-width="1.2" stroke-linecap="round"/>
+                    </svg>
+
+                    <h1 class="relative z-10 font-logo text-2xl sm:text-[28px] font-semibold tracking-[0.20em] leading-none text-ink">
+                        MOZURI
+                    </h1>
+
+                    <p class="relative z-10 font-logo text-[11px] sm:text-xs tracking-[0.58em] text-gold-500 font-semibold mt-2 pl-2">
+                        NAILS
+                    </p>
+
+                    <svg viewBox="0 0 115 58" class="w-28 sm:w-32 h-auto absolute -right-5 -bottom-2.5 pointer-events-none transition-transform duration-500 group-hover:translate-x-0.5" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6 34C18 42 33 43.5 46 37.5C51.5 35 55.5 29.5 56 23.5C56.6 15.8 63 10 71 10C78.8 10 85.2 15.8 86 23.4C92.5 23.6 98 28.5 98 35C98 41.8 92.2 47 84.8 47H34C21.5 47 11.5 41.8 6 34Z" fill="#5E7D9A"/>
+                        <path d="M63 24.5C63 19.8 66.8 16 71.5 16C75.6 16 79 19.2 79 23.2C79 26.5 76.2 29.2 72.8 29.2C70.1 29.2 67.9 27.1 67.9 24.5C67.9 22.5 69.5 20.9 71.5 20.9" stroke="#E6EEF5" stroke-width="1.4" stroke-linecap="round"/>
+                        <path d="M81 35.5C81 32.5 83.5 30 86.6 30C89.2 30 91.4 32 91.4 34.5C91.4 36.6 89.6 38.3 87.4 38.3C85.7 38.3 84.3 37 84.3 35.4" stroke="#E6EEF5" stroke-width="1.3" stroke-linecap="round"/>
+                        <path d="M14 37.8C26 43.2 40 43.5 53 39.2C60 36.8 67 41.8 76 41.8H86" stroke="#E6EEF5" stroke-width="1.2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+            </div>
+
+            <p class="font-logo italic text-xs sm:text-sm text-mist-600 mt-1">
+                «En la calma de cada detalle florece la belleza»
+            </p>
+            <div class="mt-2.5 flex items-center gap-2">
+                <a href="https://instagram.com/mozuri.nails" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 text-xs font-medium bg-white/95 hover:bg-mist-100 text-ink px-3.5 py-1.5 rounded-full border border-mist-200 transition-colors shadow-sm">
+                    <svg class="w-3.5 h-3.5 text-mist-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                    <span>@mozuri.nails</span>
+                </a>
+                <button type="button" onclick="openPinModal()"
+                    class="inline-flex items-center gap-1 text-[11px] font-medium bg-white/80 hover:bg-mist-100 text-slate-600 px-3 py-1.5 rounded-full border border-mist-200 transition-colors shadow-sm">
+                    <span>Panel</span>
+                </button>
+            </div>
+        </div>
     </header>
 
-    <!-- PROMOS DEL MES -->
-    <section class="card">
-      <h2 class="section-title">Promos del Mes</h2>
-      <p class="section-note">Selección vigente del estudio. Podés consultar o pedir tu turno con promo por WhatsApp.</p>
-      <div id="promos-container" class="promos-grid"></div>
-    </section>
+    <!-- Contenedor Principal -->
+    <main class="flex-grow max-w-xl w-full mx-auto px-4 py-6 sm:py-8">
 
-    <!-- SERVICIOS -->
-    <section class="card">
-      <h2 class="section-title">Servicios y Tarifas</h2>
-      <p class="section-note">Elegí uno o más servicios para calcular duración estimada y total.</p>
-      <div id="services-container" class="services-list"></div>
+        <!-- ========================================== -->
+        <!-- VISTA 1: FLUJO DE RESERVA (CLIENTAS)       -->
+        <!-- ========================================== -->
+        <div id="client-view" class="space-y-6">
 
-      <!-- EXTRAS DE CEJAS -->
-      <div id="brows-extras-box" class="extras-box disabled-box">
-        <div class="extras-title">Extras para Diseño y Perfilado de Cejas</div>
-        <p id="brows-extras-hint" class="extras-hint">
-          Disponibles únicamente al seleccionar "Diseño y perfilado de cejas".
-        </p>
-        <div class="extras-options">
-          <label class="check-label">
-            <input type="checkbox" id="extra-henna" disabled onchange="updateSummary()" />
-            <span>Henna (+$8.000 · +35 min)</span>
-          </label>
-          <label class="check-label">
-            <input type="checkbox" id="extra-wax" disabled onchange="updateSummary()" />
-            <span>Depilación con cera (+$5.000 · +15 min)</span>
-          </label>
-        </div>
-      </div>
-    </section>
-
-    <!-- BORRADOR OCULTO MODALIDAD A DOMICILIO POR ZONAS -->
-    <section id="domicilio-draft" class="card hidden" data-zones="Norte,Centro,Este,Sur,Oeste">
-      <h2 class="section-title">Modalidad a Domicilio (Borrador)</h2>
-      <p class="section-note">Zonas previstas: Norte, Centro, Este, Sur y Oeste (tarifas de traslado pendientes de definir).</p>
-    </section>
-
-    <!-- DÍA, HORARIO Y DATOS -->
-    <section class="card">
-      <h2 class="section-title">Horarios y Datos de Reserva</h2>
-      <p class="section-note">Atención con turno previo de lunes a sábado.</p>
-
-      <div class="schedule-grid">
-        <div class="schedule-card">
-          <strong>Lunes a Viernes</strong>
-          07:00 a 11:00 hs · 14:00 a 20:00 hs
-        </div>
-        <div class="schedule-card">
-          <strong>Sábados</strong>
-          09:00 a 12:00 hs · 14:30 a 20:00 hs
-        </div>
-      </div>
-
-      <form id="booking-form" onsubmit="submitBooking(event)">
-        <div class="form-grid">
-          <div class="field">
-            <label for="client-name">Tu nombre y apellido</label>
-            <input type="text" id="client-name" required placeholder="Ej: Camila Pérez" />
-          </div>
-          <div class="field">
-            <label for="booking-day">Día de preferencia</label>
-            <select id="booking-day" required onchange="renderTimeSlots()">
-              <option value="">Elegí un día</option>
-              <option value="Lunes">Lunes</option>
-              <option value="Martes">Martes</option>
-              <option value="Miércoles">Miércoles</option>
-              <option value="Jueves">Jueves</option>
-              <option value="Viernes">Viernes</option>
-              <option value="Sábado">Sábado</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="booking-time">Horario disponible</label>
-            <select id="booking-time" required>
-              <option value="">Primero elegí un día</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="booking-notes">Diseño / Nail Art / 3D (opcional)</label>
-            <input type="text" id="booking-notes" placeholder="Sin cargo extra por Nail Art o 3D" />
-          </div>
-        </div>
-
-        <div class="summary-bar">
-          <div>
-            <div class="summary-total" id="total-price">Total: $0</div>
-            <div class="summary-sub" id="total-duration">Duración estimada: 0 min · Seleccioná un servicio</div>
-          </div>
-          <button type="submit" class="btn btn-gold">Reservar por WhatsApp</button>
-        </div>
-      </form>
-    </section>
-
-    <!-- PANEL DE ADMINISTRACIÓN (OCULTO HASTA VALIDAR PIN) -->
-    <section id="admin-panel" class="card admin-panel hidden">
-      <div class="header-top">
-        <div>
-          <h2 class="section-title">Panel de Administración · Promos del Mes</h2>
-          <p class="section-note" style="margin-bottom: 0;">Editá las 3 promociones mensuales visibles en la página.</p>
-        </div>
-        <button type="button" class="btn btn-secondary" onclick="closeAdminPanel()">Cerrar Panel</button>
-      </div>
-
-      <div id="admin-promos-form" style="margin-top: 14px;"></div>
-      <button type="button" class="btn btn-primary" onclick="savePromosFromAdmin()">Guardar 3 Promos</button>
-    </section>
-  </div>
-
-  <!-- MODAL DE PIN -->
-  <div id="pin-modal" class="modal-backdrop hidden">
-    <div class="modal-box">
-      <h3>PANEL MOZURI</h3>
-      <p>Ingresá tu PIN de acceso de administración.</p>
-      <input type="password" id="admin-pin-input" class="pin-input" maxlength="10" inputmode="numeric" placeholder="••••••" />
-      <div class="modal-actions">
-        <button type="button" class="btn btn-secondary" onclick="closePinModal()">Cancelar</button>
-        <button type="button" class="btn btn-primary" onclick="verifyAdminPin()">Entrar</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="toast" class="toast hidden"></div>
-
-  <script>
-    const WHATSAPP_NUMBER = "5492996579303";
-    const ADMIN_PIN = "080419";
-    const STORAGE_PROMOS_KEY = "mozuri_nails_promos_v1";
-
-    const SERVICES = [
-      { id: "semipermanente", name: "Semipermanente", price: 18000, minutes: 100, labelDur: "1h 40m" },
-      { id: "kapping-rubber", name: "Kapping Rubber", price: 25000, minutes: 120, labelDur: "2h" },
-      { id: "kapping-gel", name: "Kapping Gel", price: 30000, minutes: 120, labelDur: "2h" },
-      { id: "kapping-acrilico", name: "Kapping Acrílico", price: 36000, minutes: 140, labelDur: "140 min" },
-      { id: "soft-gel", name: "Soft Gel", price: 32000, minutes: 150, labelDur: "2h 30m" },
-      { id: "esculpidas-gel", name: "Esculpidas en Gel", price: 34000, minutes: 160, labelDur: "2h 40m" },
-      { id: "esculpidas-acrilicas", name: "Esculpidas Acrílicas", price: 42000, minutes: 160, labelDur: "2h 40m" },
-      { id: "pedicura-spa", name: "Pedicura Spa", price: 38000, minutes: 120, labelDur: "2h" },
-      { id: "pedicura-seco", name: "Pedicura en Seco", price: 35000, minutes: 90, labelDur: "1h 30m" },
-      { id: "retiro-propio", name: "Retiro propio", price: 6000, minutes: 25, labelDur: "25m" },
-      { id: "retiro-colega", name: "Retiro de colega", price: 10000, minutes: 30, labelDur: "30m" },
-      { id: "perfilado-cejas", name: "Diseño y perfilado de cejas", price: 20000, minutes: 30, labelDur: "30m", isBrows: true }
-    ];
-
-    const DEFAULT_PROMOS = [
-      {
-        title: "Promo 1 · Manos Radiantes",
-        description: "Semipermanente o Kapping Rubber con Nail Art y diseño 3D sin cargo extra.",
-        priceLabel: "Consultar promo"
-      },
-      {
-        title: "Promo 2 · Mirada & Cejas",
-        description: "Diseño y perfilado de cejas combinado con Henna o cera.",
-        priceLabel: "Consultar promo"
-      },
-      {
-        title: "Promo 3 · Pies & Manos",
-        description: "Pedicura en Seco o Spa junto a tu servicio de manos favorito.",
-        priceLabel: "Consultar promo"
-      }
-    ];
-
-    let selectedServiceIds = new Set();
-    let isAdminAuthenticated = false;
-
-    function formatARS(amount) {
-      return "$" + Number(amount || 0).toLocaleString("es-AR");
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById("toast");
-      toast.textContent = msg;
-      toast.classList.remove("hidden");
-      clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => toast.classList.add("hidden"), 2800);
-    }
-
-    function loadPromos() {
-      try {
-        const raw = localStorage.getItem(STORAGE_PROMOS_KEY);
-        if (!raw) return [...DEFAULT_PROMOS];
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length === 3) return parsed;
-      } catch (e) {}
-      return [...DEFAULT_PROMOS];
-    }
-
-    function renderPromos() {
-      const promos = loadPromos();
-      const container = document.getElementById("promos-container");
-      container.innerHTML = promos
-        .map(
-          (p, idx) => `
-          <article class="promo-card">
-            <span class="promo-badge">Promo #${idx + 1}</span>
-            <div class="promo-title">${escapeHtml(p.title)}</div>
-            <p class="promo-desc">${escapeHtml(p.description)}</p>
-            <div class="promo-price">${escapeHtml(p.priceLabel)}</div>
-          </article>
-        `
-        )
-        .join("");
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function renderServices() {
-      const container = document.getElementById("services-container");
-      container.innerHTML = SERVICES.map((srv) => {
-        const isSelected = selectedServiceIds.has(srv.id);
-        return `
-          <div class="service-item ${isSelected ? "selected" : ""}" onclick="toggleService('${srv.id}')">
-            <div>
-              <div class="service-name">${srv.name}</div>
-              <div class="service-meta">Duración: ${srv.labelDur}</div>
+            <!-- Indicador de Progreso -->
+            <div id="progress-container" class="bg-white/90 rounded-2xl p-3.5 shadow-sm border border-mist-200/80">
+                <div class="flex items-center justify-between text-xs font-medium text-slate-400 mb-2 px-1">
+                    <span id="step-label-1" class="text-ink font-semibold">1. Servicios</span>
+                    <span id="step-label-2">2. Fecha y Hora</span>
+                    <span id="step-label-3">3. Tus Datos</span>
+                </div>
+                <div class="w-full bg-mist-100 h-1.5 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="bg-gradient-to-r from-mist-500 via-mist-400 to-gold-500 h-full rounded-full transition-all duration-500" style="width: 33.33%"></div>
+                </div>
             </div>
-            <div class="service-price">${formatARS(srv.price)}</div>
-          </div>
-        `;
-      }).join("");
-    }
 
-    function toggleService(id) {
-      if (selectedServiceIds.has(id)) {
-        selectedServiceIds.delete(id);
-      } else {
-        selectedServiceIds.add(id);
-      }
-      renderServices();
-      syncBrowsExtrasState();
-      updateSummary();
-    }
+            <!-- PASO 1: CATÁLOGO DE SERVICIOS Y RETIROS -->
+            <section id="step-1" class="space-y-5">
+                <div class="watercolor-card rounded-2xl p-4 border border-mist-200/90 shadow-sm flex items-start gap-3">
+                    <div class="w-8 h-8 rounded-full bg-mist-100 text-mist-600 flex items-center justify-center shrink-0 mt-0.5">
+                        <svg class="w-4 h-4 text-gold-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 10.7l-5 3.6 1.9 5.7-4.9-3.5-4.9 3.5 1.9-5.7-5-3.6 6.1-1.9L12 3z"/></svg>
+                    </div>
+                    <div>
+                        <h2 class="font-logo text-sm font-semibold text-ink tracking-wide">Carta de Tratamientos</h2>
+                        <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                            Podés elegir <strong class="text-ink font-semibold">uno o varios tratamientos juntos</strong> (uñas, pies, cejas) y sumar retiro. Los diseños y <strong class="text-mist-600 font-semibold">Nail Art / 3D están incluidos sin cargo extra</strong>.
+                        </p>
+                    </div>
+                </div>
 
-    function syncBrowsExtrasState() {
-      const browsSelected = selectedServiceIds.has("perfilado-cejas");
-      const box = document.getElementById("brows-extras-box");
-      const hint = document.getElementById("brows-extras-hint");
-      const henna = document.getElementById("extra-henna");
-      const wax = document.getElementById("extra-wax");
+                <!-- Filtros por Categoría -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                    <button type="button" onclick="setCategoryFilter('all')" id="cat-btn-all" class="cat-filter-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold bg-ink text-white shadow-sm transition-all">Todos</button>
+                    <button type="button" onclick="setCategoryFilter('manos')" id="cat-btn-manos" class="cat-filter-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold bg-white text-slate-600 border border-mist-200 hover:bg-mist-50 transition-all">Manos</button>
+                    <button type="button" onclick="setCategoryFilter('esculpidas')" id="cat-btn-esculpidas" class="cat-filter-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold bg-white text-slate-600 border border-mist-200 hover:bg-mist-50 transition-all">Esculpidas</button>
+                    <button type="button" onclick="setCategoryFilter('pies')" id="cat-btn-pies" class="cat-filter-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold bg-white text-slate-600 border border-mist-200 hover:bg-mist-50 transition-all">Pies</button>
+                    <button type="button" onclick="setCategoryFilter('cejas')" id="cat-btn-cejas" class="cat-filter-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold bg-white text-slate-600 border border-mist-200 hover:bg-mist-50 transition-all">Cejas</button>
+                    <button type="button" onclick="setCategoryFilter('retiros')" id="cat-btn-retiros" class="cat-filter-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold bg-white text-slate-600 border border-mist-200 hover:bg-mist-50 transition-all">Retiros</button>
+                </div>
 
-      henna.disabled = !browsSelected;
-      wax.disabled = !browsSelected;
+                <!-- Sección Promos del Mes -->
+                <div id="promos-section" class="watercolor-card rounded-3xl p-4 sm:p-5 border border-gold-400/75 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-gold-600 text-xs">✦</span>
+                                <h3 class="font-logo font-semibold text-sm text-ink tracking-wide">Promos del Mes</h3>
+                            </div>
+                            <p id="promos-month-subtitle" class="text-[11px] text-slate-500 mt-0.5">Combos y beneficios especiales vigentes este mes</p>
+                        </div>
+                        <span class="text-[10px] font-logo tracking-widest uppercase text-gold-600 bg-gold-300/25 px-2.5 py-1 rounded-full font-semibold">Especial</span>
+                    </div>
+                    <div id="promos-list" class="grid grid-cols-1 gap-2.5 pt-0.5"></div>
+                </div>
 
-      if (!browsSelected) {
-        henna.checked = false;
-        wax.checked = false;
-        box.classList.add("disabled-box");
-        hint.textContent = 'Disponibles únicamente al seleccionar "Diseño y perfilado de cejas".';
-      } else {
-        box.classList.remove("disabled-box");
-        hint.textContent = "Podés sumar Henna y/o Depilación con cera a tu perfilado de cejas.";
-      }
-    }
+                <!-- Lista de Servicios Principales -->
+                <div id="main-services-wrapper" class="space-y-2.5">
+                    <div id="services-list" class="space-y-2.5"></div>
+                </div>
 
-    function calculateSelection() {
-      let totalPrice = 0;
-      let totalMinutes = 0;
-      const items = [];
+                <!-- Extras exclusivos para Diseño y Perfilado de Cejas -->
+                <div id="cejas-extras-section" class="hidden bg-white rounded-3xl p-4 sm:p-5 border border-gold-400/70 shadow-sm space-y-3 transition-all">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="font-logo font-semibold text-sm text-ink tracking-wide">Extras para Diseño y Perfilado</h3>
+                            <p class="text-[11px] text-slate-500 mt-0.5">Podés sumar uno o ambos adicionales a tu diseño de cejas</p>
+                        </div>
+                        <span class="text-[10px] font-logo tracking-widest uppercase text-gold-600 bg-gold-300/25 px-2.5 py-1 rounded-full font-semibold">Cejas</span>
+                    </div>
+                    <div id="cejas-extras-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1"></div>
+                </div>
 
-      SERVICES.forEach((srv) => {
-        if (selectedServiceIds.has(srv.id)) {
-          totalPrice += srv.price;
-          totalMinutes += srv.minutes;
-          items.push(`${srv.name} (${formatARS(srv.price)}, ${srv.labelDur})`);
-        }
-      });
+                <!-- Sección Dedicada de Retiros -->
+                <div id="retiros-section" class="bg-white rounded-3xl p-4 sm:p-5 border border-mist-300/70 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="font-logo font-semibold text-sm text-ink tracking-wide">Sección de Retiros</h3>
+                            <p class="text-[11px] text-slate-500 mt-0.5">Combinable con tu servicio o reservable por separado</p>
+                        </div>
+                        <span class="text-[10px] font-logo tracking-widest uppercase text-gold-600 bg-gold-300/20 px-2.5 py-1 rounded-full font-semibold">Opcional</span>
+                    </div>
+                    <div id="retiros-list" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1"></div>
+                </div>
 
-      if (selectedServiceIds.has("perfilado-cejas")) {
-        if (document.getElementById("extra-henna").checked) {
-          totalPrice += 8000;
-          totalMinutes += 35;
-          items.push("Extra Henna ($8.000, 35m)");
-        }
-        if (document.getElementById("extra-wax").checked) {
-          totalPrice += 5000;
-          totalMinutes += 15;
-          items.push("Extra Cera ($5.000, 15m)");
-        }
-      }
+                <!-- Barra Flotante de Resumen y Continuar -->
+                <div class="sticky bottom-3 z-20 pt-1">
+                    <div class="bg-ink text-white rounded-2xl p-3.5 shadow-xl border border-mist-500/30 flex items-center justify-between gap-3">
+                        <div class="pl-1 min-w-0">
+                            <p id="bar-selection-text" class="text-xs text-mist-200 truncate">Elegí un servicio o retiro</p>
+                            <div class="flex items-baseline gap-2 mt-0.5">
+                                <span id="bar-total-price" class="font-logo text-lg font-bold text-white">$0</span>
+                                <span id="bar-total-duration" class="text-[11px] text-gold-300">• 0 min</span>
+                            </div>
+                        </div>
+                        <button type="button" id="btn-to-step-2" onclick="goToStep(2)" disabled class="py-3 px-5 rounded-xl bg-mist-500 hover:bg-mist-400 text-white font-semibold text-xs sm:text-sm disabled:opacity-35 disabled:cursor-not-allowed active:scale-[0.98] transition-all shrink-0">
+                            Continuar →
+                        </button>
+                    </div>
+                </div>
+            </section>
 
-      return { totalPrice, totalMinutes, items };
-    }
+            <!-- PASO 2: SELECTOR DE FECHA Y HORARIO -->
+            <section id="step-2" class="hidden space-y-5">
+                <div class="flex items-center gap-3">
+                    <button type="button" onclick="goToStep(1)" class="w-9 h-9 rounded-full bg-white border border-mist-200 flex items-center justify-center text-ink hover:bg-mist-100 transition-colors">
+                        ←
+                    </button>
+                    <div>
+                        <h2 class="font-logo text-xl font-semibold text-ink">Fecha y Horario</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Lunes a Sábado • Domingos cerrado</p>
+                    </div>
+                </div>
 
-    function formatMinutesReadable(mins) {
-      if (!mins) return "0 min";
-      const h = Math.floor(mins / 60);
-      const m = mins % 60;
-      if (h === 0) return `${m} min`;
-      if (m === 0) return `${h} h`;
-      return `${h} h ${m} min`;
-    }
+                <!-- Calendario -->
+                <div class="bg-white rounded-3xl p-4 sm:p-5 border border-mist-200/80 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <button type="button" onclick="changeMonth(-1)" id="prev-month-btn" class="px-3 py-1.5 rounded-xl hover:bg-mist-100 text-ink disabled:opacity-30 font-semibold text-sm">‹</button>
+                        <h3 id="calendar-month-year" class="font-logo text-sm sm:text-base font-semibold tracking-wider uppercase text-ink">Diciembre 2026</h3>
+                        <button type="button" onclick="changeMonth(1)" class="px-3 py-1.5 rounded-xl hover:bg-mist-100 text-ink font-semibold text-sm">›</button>
+                    </div>
+                    <div class="grid grid-cols-7 text-center text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">
+                        <div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div><div class="text-mist-400">Dom</div>
+                    </div>
+                    <div id="calendar-days" class="grid grid-cols-7 gap-1.5 text-center"></div>
+                </div>
 
-    function updateSummary() {
-      const { totalPrice, totalMinutes, items } = calculateSelection();
-      document.getElementById("total-price").textContent = `Total: ${formatARS(totalPrice)}`;
-      document.getElementById("total-duration").textContent =
-        items.length > 0
-          ? `Duración estimada: ${formatMinutesReadable(totalMinutes)} · ${items.length} ítem(s)`
-          : "Duración estimada: 0 min · Seleccioná un servicio";
-    }
+                <!-- Horarios Disponibles -->
+                <div class="bg-white rounded-3xl p-4 sm:p-5 border border-mist-200/80 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-semibold text-sm text-ink">Horarios disponibles</h3>
+                        <span id="selected-date-badge" class="text-xs font-medium bg-mist-100 text-mist-600 px-2.5 py-1 rounded-full">Seleccioná un día</span>
+                    </div>
+                    <p id="schedule-rule-note" class="text-[11px] text-slate-500">
+                        Lun a Vie: 07:00–11:00 y 14:00–20:00 hs • Sáb: 09:00–12:00 y 14:30–20:00 hs
+                    </p>
 
-    function generateSlots(startHour, startMin, endHour, endMin) {
-      const slots = [];
-      let current = startHour * 60 + startMin;
-      const end = endHour * 60 + endMin;
-      while (current < end) {
-        const hh = String(Math.floor(current / 60)).padStart(2, "0");
-        const mm = String(current % 60).padStart(2, "0");
-        slots.push(`${hh}:${mm}`);
-        current += 30;
-      }
-      return slots;
-    }
+                    <div class="bg-mist-50 border border-mist-200/80 rounded-2xl px-3.5 py-2.5 flex items-center justify-between text-xs">
+                        <span class="text-slate-600">Duración total: <strong id="slot-banner-duration" class="text-ink">-</strong></span>
+                        <span id="slot-banner-end" class="font-semibold text-mist-600">Elegí un horario</span>
+                    </div>
 
-    function renderTimeSlots() {
-      const day = document.getElementById("booking-day").value;
-      const select = document.getElementById("booking-time");
-      select.innerHTML = '<option value="">Elegí un horario</option>';
-      if (!day) return;
+                    <div id="time-slots-container" class="space-y-4 pt-1"></div>
 
-      let slots = [];
-      if (day === "Sábado") {
-        slots = [
-          ...generateSlots(9, 0, 12, 0),
-          ...generateSlots(14, 30, 20, 0)
+                    <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-2 text-[11px] text-slate-400 border-t border-mist-100">
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-white border border-mist-300 inline-block"></span> Disponible</span>
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-mist-500 inline-block"></span> Elegido</span>
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-100 inline-block"></span> Ocupado</span>
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-50 border border-amber-200 inline-block"></span> No alcanza / Sin tiempo</span>
+                    </div>
+                </div>
+
+                <button type="button" id="btn-to-step-3" onclick="goToStep(3)" disabled class="w-full py-4 px-6 rounded-2xl bg-ink text-white font-medium text-sm shadow-lg shadow-ink/15 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-mist-600 transition-all">
+                    Completar mis datos →
+                </button>
+            </section>
+
+            <!-- PASO 3: DATOS DE LA CLIENTA Y CONFIRMACIÓN -->
+            <section id="step-3" class="hidden space-y-5">
+                <div class="flex items-center gap-3">
+                    <button type="button" onclick="goToStep(2)" class="w-9 h-9 rounded-full bg-white border border-mist-200 flex items-center justify-center text-ink hover:bg-mist-100 transition-colors">
+                        ←
+                    </button>
+                    <div>
+                        <h2 class="font-logo text-xl font-semibold text-ink">Tus Datos</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Revisá tu turno y confirmá por WhatsApp</p>
+                    </div>
+                </div>
+
+                <!-- Resumen del Turno -->
+                <div class="watercolor-card rounded-3xl p-5 border border-mist-300/80 space-y-3 shadow-sm">
+                    <div class="flex items-center justify-between border-b border-mist-200 pb-3">
+                        <span class="text-[11px] font-logo uppercase tracking-widest text-mist-600 font-semibold">Detalle de Reserva</span>
+                        <span id="summary-duration" class="text-xs font-medium bg-white text-ink px-2.5 py-0.5 rounded-full border border-mist-200">0 min</span>
+                    </div>
+                    <div class="space-y-2 text-sm">
+                        <div id="summary-promo-row" class="flex justify-between gap-2 hidden">
+                            <span class="text-slate-500">Promo del Mes:</span>
+                            <span id="summary-promo" class="font-semibold text-gold-600 text-right">-</span>
+                        </div>
+                        <div id="summary-service-row" class="flex justify-between gap-2">
+                            <span class="text-slate-500">Tratamiento:</span>
+                            <span id="summary-service" class="font-semibold text-ink text-right">-</span>
+                        </div>
+                        <div id="summary-cejas-extras-row" class="flex justify-between gap-2 hidden">
+                            <span class="text-slate-500">Adicionales Cejas:</span>
+                            <span id="summary-cejas-extras" class="font-medium text-gold-600 text-right">-</span>
+                        </div>
+                        <div id="summary-retiro-row" class="flex justify-between gap-2 hidden">
+                            <span class="text-slate-500">Retiro:</span>
+                            <span id="summary-retiro" class="font-medium text-mist-600 text-right">-</span>
+                        </div>
+                        <div class="flex justify-between gap-2">
+                            <span class="text-slate-500">Fecha y horario:</span>
+                            <span id="summary-datetime" class="font-semibold text-ink text-right">-</span>
+                        </div>
+                    </div>
+                    <div class="pt-3 border-t border-mist-200 flex items-baseline justify-between">
+                        <span class="text-xs text-slate-500">Total estimado en estudio:</span>
+                        <span id="summary-total" class="font-logo text-xl font-bold text-ink">$0</span>
+                    </div>
+                </div>
+
+                <!-- Formulario -->
+                <form id="booking-form" onsubmit="confirmBooking(event)" class="bg-white rounded-3xl p-5 border border-mist-200/80 shadow-sm space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-ink mb-1.5">Nombre y Apellido *</label>
+                        <input type="text" id="client-name" required placeholder="Ej. Camila Gómez" class="w-full px-4 py-3 rounded-xl bg-rice border border-mist-200 text-sm focus:outline-none focus:border-mist-500 focus:bg-white transition-colors">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-ink mb-1.5">WhatsApp de contacto *</label>
+                        <input type="tel" id="client-phone" required placeholder="Ej. 299 5123456" class="w-full px-4 py-3 rounded-xl bg-rice border border-mist-200 text-sm focus:outline-none focus:border-mist-500 focus:bg-white transition-colors">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-ink mb-1.5">Notas sobre el diseño deseado <span class="text-slate-400 font-normal">(opcional — sin cargo adicional)</span></label>
+                        <textarea id="client-notes" rows="2" placeholder="Ej. Francesita, diseño 3D, largo N°2, forma almendrada..." class="w-full px-4 py-3 rounded-xl bg-rice border border-mist-200 text-sm focus:outline-none focus:border-mist-500 focus:bg-white transition-colors resize-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-ink text-white font-medium text-sm shadow-lg shadow-ink/15 hover:bg-mist-600 transition-all mt-2">
+                        Confirmar turno y abrir WhatsApp
+                    </button>
+                </form>
+            </section>
+
+            <!-- PASO 4: COMPROBANTE VISUAL Y WHATSAPP -->
+            <section id="step-success" class="hidden space-y-5">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-mist-200 shadow-sm text-center space-y-4">
+                    <div class="w-16 h-16 rounded-full bg-mist-100 text-gold-600 mx-auto flex items-center justify-center border-4 border-rice shadow-sm text-2xl">
+                        ✦
+                    </div>
+                    <div>
+                        <span id="ticket-code" class="text-[11px] font-logo tracking-[0.25em] uppercase text-gold-600 font-semibold">RESERVA #MZ-0000</span>
+                        <h2 class="font-logo text-2xl font-semibold text-ink mt-1">¡Turno Confirmado!</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">Abrimos WhatsApp con el resumen listo para enviárselo a <strong>MOZURI NAILS</strong>. Si no se abrió solo, tocá el botón:</p>
+                    </div>
+
+                    <div class="bg-rice rounded-2xl p-4 text-left border border-dashed border-mist-300 space-y-2 text-sm my-4">
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Clienta:</span>
+                            <span id="ticket-name" class="font-semibold text-ink">-</span>
+                        </div>
+                        <div id="ticket-promo-row" class="flex justify-between hidden">
+                            <span class="text-slate-500">Promo del Mes:</span>
+                            <span id="ticket-promo" class="font-semibold text-gold-600 text-right">-</span>
+                        </div>
+                        <div id="ticket-service-row" class="flex justify-between">
+                            <span class="text-slate-500">Tratamiento:</span>
+                            <span id="ticket-service" class="font-semibold text-ink text-right">-</span>
+                        </div>
+                        <div id="ticket-cejas-extras-row" class="flex justify-between hidden">
+                            <span class="text-slate-500">Adicionales Cejas:</span>
+                            <span id="ticket-cejas-extras" class="font-medium text-gold-600 text-right">-</span>
+                        </div>
+                        <div id="ticket-retiro-row" class="flex justify-between hidden">
+                            <span class="text-slate-500">Retiro:</span>
+                            <span id="ticket-retiro" class="font-medium text-mist-600 text-right">-</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Fecha y horario:</span>
+                            <span id="ticket-datetime" class="font-semibold text-ink text-right">-</span>
+                        </div>
+                        <div class="pt-2 border-t border-mist-200 flex justify-between items-baseline">
+                            <span class="text-slate-500">Total estimado:</span>
+                            <span id="ticket-total" class="font-logo text-lg font-bold text-ink">$0</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <a id="ticket-wa-link" href="#" target="_blank" rel="noopener noreferrer"
+                           class="w-full py-3.5 px-6 rounded-2xl bg-mist-600 hover:bg-mist-500 text-white font-medium text-sm shadow-md transition-all inline-flex items-center justify-center gap-2">
+                            <span>Enviar comprobante por WhatsApp</span>
+                        </a>
+                        <button type="button" onclick="resetBookingFlow()"
+                            class="w-full py-3 px-5 rounded-2xl bg-rice hover:bg-mist-100 text-ink font-medium text-xs border border-mist-200 transition-colors">
+                            Reservar otro turno
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- VISTA 2: PANEL DE ADMINISTRACIÓN           -->
+        <!-- ========================================== -->
+        <div id="admin-view" class="hidden space-y-6">
+            <div class="flex items-center justify-between bg-white rounded-2xl p-4 border border-mist-200 shadow-sm">
+                <div>
+                    <h2 class="font-logo text-lg font-semibold text-ink">Panel de Administración</h2>
+                    <p class="text-xs text-slate-500">Turnos agendados y promociones mensuales</p>
+                </div>
+                <button type="button" onclick="exitAdminView()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-ink text-white hover:bg-mist-600 transition-colors">
+                    Volver al estudio
+                </button>
+            </div>
+
+            <!-- Editar Promos del Mes -->
+            <div class="bg-white rounded-3xl p-5 border border-mist-200 shadow-sm space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-logo text-sm font-semibold text-ink">Promos del Mes (3 cupos)</h3>
+                    <button type="button" onclick="savePromosFromAdmin()" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-gold-500 hover:bg-gold-600 text-white transition-colors">
+                        Guardar promos
+                    </button>
+                </div>
+                <div id="admin-promos-form" class="space-y-3"></div>
+            </div>
+
+            <!-- Turnos Registrados -->
+            <div class="bg-white rounded-3xl p-5 border border-mist-200 shadow-sm space-y-3">
+                <h3 class="font-logo text-sm font-semibold text-ink">Turnos Registrados</h3>
+                <div id="admin-bookings-list" class="space-y-2.5"></div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // ==========================================
+        // CONFIGURACIÓN Y DATOS INICIALES
+        // ==========================================
+        const ADMIN_PIN = '080419';
+        const STUDIO_WHATSAPP = '5492990000000'; // Reemplazar con el número de WhatsApp del estudio
+
+        const SERVICES = [
+            { id: 'semi', name: 'Esmaltado Semipermanente', cat: 'manos', price: 18000, duration: 100, desc: 'Preparación de cutícula, nivelación y color con diseño incluido.' },
+            { id: 'kapping-rubber', name: 'Kapping Rubber Base', cat: 'manos', price: 21000, duration: 120, desc: 'Baño de rubber flexible para reforzar uña natural.' },
+            { id: 'kapping-gel', name: 'Kapping Gel', cat: 'manos', price: 22000, duration: 120, desc: 'Estructura firme en gel sobre uña natural.' },
+            { id: 'soft-gel', name: 'Soft Gel System', cat: 'esculpidas', price: 26000, duration: 150, desc: 'Extensiones de cobertura completa con acabado liviano.' },
+            { id: 'esculpidas-gel', name: 'Esculpidas en Gel', cat: 'esculpidas', price: 29000, duration: 160, desc: 'Construcción a medida en molde con Nail Art / 3D incluido.' },
+            { id: 'esculpidas-acrilico', name: 'Esculpidas en Acrílico', cat: 'esculpidas', price: 29000, duration: 160, desc: 'Construcción clásica en acrílico con diseño incluido.' },
+            { id: 'pedicura-spa', name: 'Pedicura Spa', cat: 'pies', price: 22000, duration: 120, desc: 'Exfoliación, hidratación profunda y esmaltado.' },
+            { id: 'pedicura-seco', name: 'Pedicura en Seco', cat: 'pies', price: 17000, duration: 90, desc: 'Limpieza de cutículas, limado y esmaltado prolijo.' },
+            { id: 'cejas-diseno', name: 'Diseño y Perfilado de Cejas', cat: 'cejas', price: 12000, duration: 45, desc: 'Visajismo y depilación según morfología facial.' }
         ];
-      } else {
-        slots = [
-          ...generateSlots(7, 0, 11, 0),
-          ...generateSlots(14, 0, 20, 0)
+
+        const CEJAS_EXTRAS = [
+            { id: 'cejas-henna', name: 'Tinte / Henna', price: 4500, duration: 15 },
+            { id: 'cejas-laminado', name: 'Laminado Nutritivo', price: 6500, duration: 20 }
         ];
-      }
 
-      slots.forEach((slot) => {
-        const opt = document.createElement("option");
-        opt.value = slot;
-        opt.textContent = `${slot} hs`;
-        select.appendChild(opt);
-      });
-    }
+        const RETIROS = [
+            { id: 'retiro-propio', name: 'Retiro propio', price: 4000, duration: 20 },
+            { id: 'retiro-colega', name: 'Retiro de colega', price: 6000, duration: 30 },
+            { id: 'solo-retiro', name: 'Solo retiro', price: 7500, duration: 30 }
+        ];
 
-    function submitBooking(event) {
-      event.preventDefault();
-      const { totalPrice, totalMinutes, items } = calculateSelection();
-      if (items.length === 0) {
-        showToast("Seleccioná al menos un servicio antes de reservar.");
-        return;
-      }
+        const DEFAULT_PROMOS = [
+            { id: 'promo-1', title: 'Combo Manos + Pies Semipermanente', desc: 'Semi en manos y pedicura en seco con diseño incluido', price: 31000, duration: 180 },
+            { id: 'promo-2', title: 'Esculpidas + Perfilado de Cejas', desc: 'Construcción a medida + diseño de cejas en una visita', price: 36000, duration: 195 },
+            { id: 'promo-3', title: 'Duo Amigas Semipermanente', desc: 'Vení acompañada y ambas llevan diseño sin cargo extra', price: 32000, duration: 180 }
+        ];
 
-      const name = document.getElementById("client-name").value.trim();
-      const day = document.getElementById("booking-day").value;
-      const time = document.getElementById("booking-time").value;
-      const notes = document.getElementById("booking-notes").value.trim();
+        const STORAGE_KEYS = {
+            PROMOS: 'mozuri_promos_v1',
+            BOOKINGS: 'mozuri_bookings_v1'
+        };
 
-      const lines = [
-        "Hola MOZURI NAILS! Quiero consultar/reservar un turno:",
-        `• Nombre: ${name}`,
-        `• Día y horario: ${day} a las ${time} hs`,
-        `• Servicios: ${items.join(", ")}`,
-        `• Duración estimada: ${formatMinutesReadable(totalMinutes)}`,
-        `• Total estimado: ${formatARS(totalPrice)}`
-      ];
-      if (notes) {
-        lines.push(`• Detalles/Diseño: ${notes}`);
-      }
+        const state = {
+            step: 1,
+            categoryFilter: 'all',
+            selectedServices: [],
+            selectedPromoId: null,
+            selectedCejasExtras: [],
+            selectedRetiroId: null,
+            currentMonth: new Date(2026, 11, 1), // Diciembre 2026
+            selectedDateStr: null,
+            selectedTime: null,
+            lastTicket: null,
+            promos: loadPromos(),
+            bookings: loadBookings()
+        };
 
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
-      showToast("Abriendo WhatsApp con tu solicitud de turno...");
-      setTimeout(() => {
-        window.open(url, "_blank", "noopener,noreferrer");
-      }, 350);
-    }
+        function loadPromos() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.PROMOS);
+                const parsed = raw ? JSON.parse(raw) : null;
+                return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_PROMOS];
+            } catch {
+                return [...DEFAULT_PROMOS];
+            }
+        }
 
-    /* PIN y Panel Admin */
-    function openPinModal() {
-      document.getElementById("admin-pin-input").value = "";
-      document.getElementById("pin-modal").classList.remove("hidden");
-      document.getElementById("admin-pin-input").focus();
-    }
+        function savePromos(list) {
+            state.promos = list;
+            localStorage.setItem(STORAGE_KEYS.PROMOS, JSON.stringify(list));
+        }
 
-    function closePinModal() {
-      document.getElementById("pin-modal").classList.add("hidden");
-    }
+        function loadBookings() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.BOOKINGS);
+                const parsed = raw ? JSON.parse(raw) : null;
+                return Array.isArray(parsed) ? parsed : [];
+            } catch {
+                return [];
+            }
+        }
 
-    function verifyAdminPin() {
-      const entered = document.getElementById("admin-pin-input").value.trim();
-      if (entered === ADMIN_PIN) {
-        isAdminAuthenticated = true;
-        closePinModal();
-        renderAdminPromoInputs();
-        document.getElementById("admin-panel").classList.remove("hidden");
-        document.getElementById("admin-panel").scrollIntoView({ behavior: "smooth" });
-        showToast("Acceso concedido al Panel Admin.");
-      } else {
-        showToast("PIN incorrecto.");
-      }
-    }
+        function saveBookings(list) {
+            state.bookings = list;
+            localStorage.setItem(STORAGE_KEYS.BOOKINGS, JSON.stringify(list));
+        }
 
-    function closeAdminPanel() {
-      isAdminAuthenticated = false;
-      document.getElementById("admin-panel").classList.add("hidden");
-    }
+        // ==========================================
+        // UTILIDADES
+        // ==========================================
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            msgEl.textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2800);
+        }
 
-    function renderAdminPromoInputs() {
-      if (!isAdminAuthenticated) return;
-      const promos = loadPromos();
-      const container = document.getElementById("admin-promos-form");
-      container.innerHTML = promos
-        .map(
-          (p, idx) => `
-          <div class="admin-promo-row">
-            <div class="field" style="margin-bottom: 8px;">
-              <label for="promo-title-${idx}">Título Promo #${idx + 1}</label>
-              <input type="text" id="promo-title-${idx}" value="${escapeHtml(p.title)}" />
-            </div>
-            <div class="field" style="margin-bottom: 8px;">
-              <label for="promo-desc-${idx}">Descripción</label>
-              <textarea id="promo-desc-${idx}" rows="2">${escapeHtml(p.description)}</textarea>
-            </div>
-            <div class="field">
-              <label for="promo-price-${idx}">Etiqueta de precio o condición</label>
-              <input type="text" id="promo-price-${idx}" value="${escapeHtml(p.priceLabel)}" />
-            </div>
-          </div>
-        `
-        )
-        .join("");
-    }
+        function formatPrice(amount) {
+            return '$' + Number(amount || 0).toLocaleString('es-AR');
+        }
 
-    function savePromosFromAdmin() {
-      if (!isAdminAuthenticated) return;
-      const updated = [0, 1, 2].map((idx) => ({
-        title: document.getElementById(`promo-title-${idx}`).value.trim() || DEFAULT_PROMOS[idx].title,
-        description: document.getElementById(`promo-desc-${idx}`).value.trim() || DEFAULT_PROMOS[idx].description,
-        priceLabel: document.getElementById(`promo-price-${idx}`).value.trim() || DEFAULT_PROMOS[idx].priceLabel
-      }));
-      localStorage.setItem(STORAGE_PROMOS_KEY, JSON.stringify(updated));
-      renderPromos();
-      showToast("Las 3 Promos del Mes se actualizaron.");
-    }
+        function formatDuration(mins) {
+            const m = Number(mins || 0);
+            if (!m) return '0 min';
+            const h = Math.floor(m / 60);
+            const rem = m % 60;
+            if (!h) return `${rem} min`;
+            return rem ? `${h} h ${rem} min` : `${h} h`;
+        }
 
-    renderPromos();
-    renderServices();
-    updateSummary();
-  </script>
+        function timeToMinutes(hhmm) {
+            const [h, m] = hhmm.split(':').map(Number);
+            return h * 60 + m;
+        }
+
+        function minutesToTime(mins) {
+            const h = Math.floor(mins / 60);
+            const m = mins % 60;
+            return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+        }
+
+        function formatDateISO(year, monthIndex, day) {
+            return `${year}-${String(monthIndex + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        }
+
+        function formatDateHuman(dateStr) {
+            if (!dateStr) return '-';
+            const [y, m, d] = dateStr.split('-').map(Number);
+            const dt = new Date(y, m - 1, d);
+            return dt.toLocaleDateString('es-AR', { weekday: 'short', day: 'numeric', month: 'short' });
+        }
+
+        // ==========================================
+        // CÁLCULOS DE SELECCIÓN
+        // ==========================================
+        function getSelectionSummary() {
+            let totalPrice = 0;
+            let totalDuration = 0;
+            const labels = [];
+
+            const promo = state.promos.find(p => p.id === state.selectedPromoId) || null;
+            if (promo) {
+                totalPrice += Number(promo.price || 0);
+                totalDuration += Number(promo.duration || 0);
+                labels.push(promo.title);
+            }
+
+            const chosenServices = SERVICES.filter(s => state.selectedServices.includes(s.id));
+            chosenServices.forEach(s => {
+                totalPrice += s.price;
+                totalDuration += s.duration;
+                labels.push(s.name);
+            });
+
+            const hasCejas = chosenServices.some(s => s.id === 'cejas-diseno');
+            const chosenExtras = hasCejas
+                ? CEJAS_EXTRAS.filter(e => state.selectedCejasExtras.includes(e.id))
+                : [];
+            chosenExtras.forEach(e => {
+                totalPrice += e.price;
+                totalDuration += e.duration;
+            });
+
+            const retiro = RETIROS.find(r => r.id === state.selectedRetiroId) || null;
+            if (retiro) {
+                totalPrice += retiro.price;
+                totalDuration += retiro.duration;
+            }
+
+            return {
+                promo,
+                chosenServices,
+                chosenExtras,
+                retiro,
+                totalPrice,
+                totalDuration,
+                hasAnySelection: Boolean(promo || chosenServices.length || retiro),
+                shortSummary: labels.length
+                    ? labels.join(' + ')
+                    : (retiro ? retiro.name : 'Elegí un servicio o retiro')
+            };
+        }
+
+        // ==========================================
+        // RENDERIZADO PASO 1
+        // ==========================================
+        function setCategoryFilter(cat) {
+            state.categoryFilter = cat;
+            document.querySelectorAll('.cat-filter-btn').forEach(btn => {
+                const active = btn.id === `cat-btn-${cat}`;
+                btn.className = active
+                    ? 'cat-filter-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold bg-ink text-white shadow-sm transition-all'
+                    : 'cat-filter-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold bg-white text-slate-600 border border-mist-200 hover:bg-mist-50 transition-all';
+            });
+            renderStep1();
+        }
+
+        function togglePromo(promoId) {
+            state.selectedPromoId = state.selectedPromoId === promoId ? null : promoId;
+            state.selectedTime = null;
+            renderStep1();
+        }
+
+        function toggleService(serviceId) {
+            const idx = state.selectedServices.indexOf(serviceId);
+            if (idx >= 0) {
+                state.selectedServices.splice(idx, 1);
+            } else {
+                state.selectedServices.push(serviceId);
+            }
+            if (!state.selectedServices.includes('cejas-diseno')) {
+                state.selectedCejasExtras = [];
+            }
+            state.selectedTime = null;
+            renderStep1();
+        }
+
+        function toggleCejasExtra(extraId) {
+            const idx = state.selectedCejasExtras.indexOf(extraId);
+            if (idx >= 0) {
+                state.selectedCejasExtras.splice(idx, 1);
+            } else {
+                state.selectedCejasExtras.push(extraId);
+            }
+            state.selectedTime = null;
+            renderStep1();
+        }
+
+        function toggleRetiro(retiroId) {
+            state.selectedRetiroId = state.selectedRetiroId === retiroId ? null : retiroId;
+            state.selectedTime = null;
+            renderStep1();
+        }
+
+        function renderStep1() {
+            const cat = state.categoryFilter;
+
+            // Promos del mes
+            const promosSection = document.getElementById('promos-section');
+            promosSection.classList.toggle('hidden', cat !== 'all');
+            const promosList = document.getElementById('promos-list');
+            promosList.innerHTML = state.promos.map(p => {
+                const active = state.selectedPromoId === p.id;
+                return `
+                    <button type="button" onclick="togglePromo('${p.id}')"
+                        class="w-full text-left p-3.5 rounded-2xl border transition-all flex items-start justify-between gap-3 ${active ? 'bg-white border-gold-500 ring-2 ring-gold-400/40 shadow-sm' : 'bg-white/80 border-mist-200 hover:border-gold-400'}">
+                        <div class="min-w-0">
+                            <p class="font-semibold text-xs sm:text-sm text-ink">${p.title}</p>
+                            <p class="text-[11px] text-slate-500 mt-0.5">${p.desc || ''}</p>
+                            <p class="text-[11px] text-mist-600 font-medium mt-1">${formatDuration(p.duration)}</p>
+                        </div>
+                        <span class="font-logo text-sm font-bold text-ink shrink-0">${formatPrice(p.price)}</span>
+                    </button>
+                `;
+            }).join('');
+
+            // Servicios principales
+            const mainWrapper = document.getElementById('main-services-wrapper');
+            const filteredServices = cat === 'retiros'
+                ? []
+                : SERVICES.filter(s => cat === 'all' || s.cat === cat);
+            mainWrapper.classList.toggle('hidden', filteredServices.length === 0);
+
+            const servicesList = document.getElementById('services-list');
+            servicesList.innerHTML = filteredServices.map(s => {
+                const active = state.selectedServices.includes(s.id);
+                return `
+                    <button type="button" onclick="toggleService('${s.id}')"
+                        class="w-full text-left p-4 rounded-2xl border transition-all flex items-start justify-between gap-3 ${active ? 'bg-white border-mist-500 ring-2 ring-mist-300/60 shadow-sm' : 'bg-white/95 border-mist-200/80 hover:border-mist-400'}">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                                <span class="font-semibold text-sm text-ink">${s.name}</span>
+                                ${active ? '<span class="text-[10px] font-semibold bg-mist-100 text-mist-600 px-2 py-0.5 rounded-full">Elegido</span>' : ''}
+                            </div>
+                            <p class="text-xs text-slate-500 mt-0.5">${s.desc}</p>
+                            <p class="text-[11px] text-mist-600 font-medium mt-1.5">${formatDuration(s.duration)} • Nail Art / 3D incluido</p>
+                        </div>
+                        <span class="font-logo text-sm sm:text-base font-bold text-ink shrink-0">${formatPrice(s.price)}</span>
+                    </button>
+                `;
+            }).join('');
+
+            // Extras de cejas
+            const showCejasExtras = state.selectedServices.includes('cejas-diseno') && cat !== 'retiros';
+            const cejasExtrasSection = document.getElementById('cejas-extras-section');
+            cejasExtrasSection.classList.toggle('hidden', !showCejasExtras);
+            if (showCejasExtras) {
+                document.getElementById('cejas-extras-list').innerHTML = CEJAS_EXTRAS.map(e => {
+                    const active = state.selectedCejasExtras.includes(e.id);
+                    return `
+                        <button type="button" onclick="toggleCejasExtra('${e.id}')"
+                            class="text-left p-3 rounded-2xl border transition-all flex items-center justify-between gap-2 ${active ? 'bg-gold-300/20 border-gold-500' : 'bg-rice/70 border-mist-200 hover:border-gold-400'}">
+                            <div>
+                                <p class="text-xs font-semibold text-ink">${e.name}</p>
+                                <p class="text-[11px] text-slate-500">+${e.duration} min</p>
+                            </div>
+                            <span class="font-logo text-xs font-bold text-ink">+${formatPrice(e.price)}</span>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            // Retiros
+            const retirosSection = document.getElementById('retiros-section');
+            retirosSection.classList.toggle('hidden', cat !== 'all' && cat !== 'retiros');
+            document.getElementById('retiros-list').innerHTML = RETIROS.map(r => {
+                const active = state.selectedRetiroId === r.id;
+                return `
+                    <button type="button" onclick="toggleRetiro('${r.id}')"
+                        class="text-left p-3 rounded-2xl border transition-all flex flex-col justify-between gap-1.5 ${active ? 'bg-mist-100/80 border-mist-500 ring-1 ring-mist-400' : 'bg-rice/70 border-mist-200 hover:border-mist-400'}">
+                        <div>
+                            <p class="text-xs font-semibold text-ink">${r.name}</p>
+                            <p class="text-[11px] text-slate-500">${r.duration} min</p>
+                        </div>
+                        <span class="font-logo text-xs font-bold text-mist-600">+${formatPrice(r.price)}</span>
+                    </button>
+                `;
+            }).join('');
+
+            // Barra inferior
+            const sum = getSelectionSummary();
+            document.getElementById('bar-selection-text').textContent = sum.shortSummary;
+            document.getElementById('bar-total-price').textContent = formatPrice(sum.totalPrice);
+            document.getElementById('bar-total-duration').textContent = `• ${formatDuration(sum.totalDuration)}`;
+            document.getElementById('btn-to-step-2').disabled = !sum.hasAnySelection;
+        }
+
+        // ==========================================
+        // PASO 2: CALENDARIO Y FRANJAS HORARIAS
+        // ==========================================
+        function getShiftWindowsForDate(dateStr) {
+            if (!dateStr) return [];
+            const [y, m, d] = dateStr.split('-').map(Number);
+            const dayOfWeek = new Date(y, m - 1, d).getDay(); // 0 = Dom, 6 = Sáb
+            if (dayOfWeek === 0) return [];
+            if (dayOfWeek === 6) {
+                return [
+                    { label: 'Mañana', start: timeToMinutes('09:00'), end: timeToMinutes('12:00') },
+                    { label: 'Tarde', start: timeToMinutes('14:30'), end: timeToMinutes('20:00') }
+                ];
+            }
+            return [
+                { label: 'Mañana', start: timeToMinutes('07:00'), end: timeToMinutes('11:00') },
+                { label: 'Tarde', start: timeToMinutes('14:00'), end: timeToMinutes('20:00') }
+            ];
+        }
+
+        function isSlotBooked(dateStr, startMins, durationMins) {
+            const endMins = startMins + durationMins;
+            return state.bookings.some(b => {
+                if (b.dateStr !== dateStr || b.status === 'cancelled') return false;
+                const bStart = timeToMinutes(b.time);
+                const bEnd = bStart + Number(b.duration || 60);
+                return startMins < bEnd && endMins > bStart;
+            });
+        }
+
+        function changeMonth(delta) {
+            const next = new Date(state.currentMonth.getFullYear(), state.currentMonth.getMonth() + delta, 1);
+            const minMonth = new Date(2026, 11, 1);
+            if (next < minMonth) return;
+            state.currentMonth = next;
+            renderCalendar();
+        }
+
+        function selectDate(dateStr) {
+            state.selectedDateStr = dateStr;
+            state.selectedTime = null;
+            renderCalendar();
+            renderTimeSlots();
+        }
+
+        function selectTimeSlot(hhmm) {
+            state.selectedTime = hhmm;
+            renderTimeSlots();
+            updateStep2ContinueButton();
+        }
+
+        function renderCalendar() {
+            const y = state.currentMonth.getFullYear();
+            const m = state.currentMonth.getMonth();
+            const monthLabel = state.currentMonth.toLocaleDateString('es-AR', { month: 'long', year: 'numeric' });
+            document.getElementById('calendar-month-year').textContent = monthLabel;
+
+            const minMonth = new Date(2026, 11, 1);
+            document.getElementById('prev-month-btn').disabled =
+                y === minMonth.getFullYear() && m === minMonth.getMonth();
+
+            const firstDay = new Date(y, m, 1);
+            const startOffset = (firstDay.getDay() + 6) % 7; // Lunes = 0
+            const daysInMonth = new Date(y, m + 1, 0).getDate();
+
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            const cells = [];
+            for (let i = 0; i < startOffset; i++) {
+                cells.push('<div></div>');
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dt = new Date(y, m, day);
+                const dateStr = formatDateISO(y, m, day);
+                const isSunday = dt.getDay() === 0;
+                const isPast = dt < today;
+                const disabled = isSunday || isPast;
+                const isSelected = state.selectedDateStr === dateStr;
+
+                let cls = 'h-10 rounded-xl text-xs font-semibold transition-all ';
+                if (disabled) {
+                    cls += 'text-slate-300 bg-slate-50 cursor-not-allowed';
+                } else if (isSelected) {
+                    cls += 'bg-ink text-white shadow-sm';
+                } else {
+                    cls += 'bg-rice hover:bg-mist-100 text-ink border border-mist-200/70';
+                }
+
+                cells.push(`
+                    <button type="button" ${disabled ? 'disabled' : `onclick="selectDate('${dateStr}')"`} class="${cls}">
+                        ${day}
+                    </button>
+                `);
+            }
+
+            document.getElementById('calendar-days').innerHTML = cells.join('');
+        }
+
+        function renderTimeSlots() {
+            const sum = getSelectionSummary();
+            const duration = sum.totalDuration || 60;
+            document.getElementById('slot-banner-duration').textContent = formatDuration(duration);
+
+            const badge = document.getElementById('selected-date-badge');
+            const container = document.getElementById('time-slots-container');
+            const endBanner = document.getElementById('slot-banner-end');
+
+            if (!state.selectedDateStr) {
+                badge.textContent = 'Seleccioná un día';
+                endBanner.textContent = 'Elegí un horario';
+                container.innerHTML = '<p class="text-xs text-slate-400">Elegí una fecha en el calendario para ver los turnos disponibles.</p>';
+                updateStep2ContinueButton();
+                return;
+            }
+
+            badge.textContent = formatDateHuman(state.selectedDateStr);
+            const windows = getShiftWindowsForDate(state.selectedDateStr);
+
+            if (!windows.length) {
+                endBanner.textContent = 'Sin atención';
+                container.innerHTML = '<p class="text-xs text-slate-400">Los domingos el estudio permanece cerrado.</p>';
+                updateStep2ContinueButton();
+                return;
+            }
+
+            if (state.selectedTime) {
+                const startM = timeToMinutes(state.selectedTime);
+                endBanner.textContent = `${state.selectedTime} a ${minutesToTime(startM + duration)} hs`;
+            } else {
+                endBanner.textContent = 'Elegí un horario';
+            }
+
+            container.innerHTML = windows.map(win => {
+                const slotsHtml = [];
+                for (let t = win.start; t + 30 <= win.end; t += 30) {
+                    const hhmm = minutesToTime(t);
+                    const fitsShift = t + duration <= win.end;
+                    const booked = isSlotBooked(state.selectedDateStr, t, duration);
+                    const isChosen = state.selectedTime === hhmm;
+
+                    if (isChosen) {
+                        slotsHtml.push(`
+                            <button type="button" onclick="selectTimeSlot('${hhmm}')"
+                                class="py-2 px-3 rounded-xl text-xs font-semibold bg-mist-500 text-white shadow-sm">
+                                ${hhmm}
+                            </button>
+                        `);
+                    } else if (booked) {
+                        slotsHtml.push(`
+                            <button type="button" disabled
+                                class="py-2 px-3 rounded-xl text-xs font-medium bg-slate-100 text-slate-400 cursor-not-allowed">
+                                ${hhmm}
+                            </button>
+                        `);
+                    } else if (!fitsShift) {
+                        slotsHtml.push(`
+                            <button type="button" disabled title="No alcanza el tiempo del turno en esta franja"
+                                class="py-2 px-3 rounded-xl text-xs font-medium bg-amber-50 text-amber-700/70 border border-amber-200/80 cursor-not-allowed">
+                                ${hhmm}
+                            </button>
+                        `);
+                    } else {
+                        slotsHtml.push(`
+                            <button type="button" onclick="selectTimeSlot('${hhmm}')"
+                                class="py-2 px-3 rounded-xl text-xs font-semibold bg-white hover:bg-mist-50 text-ink border border-mist-300 transition-colors">
+                                ${hhmm}
+                            </button>
+                        `);
+                    }
+                }
+
+                return `
+                    <div class="space-y-2">
+                        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">${win.label}</p>
+                        <div class="grid grid-cols-3 sm:grid-cols-4 gap-2">${slotsHtml.join('')}</div>
+                    </div>
+                `;
+            }).join('');
+
+            updateStep2ContinueButton();
+        }
+
+        function updateStep2ContinueButton() {
+            document.getElementById('btn-to-step-3').disabled =
+                !(state.selectedDateStr && state.selectedTime);
+        }
+
+        // ==========================================
+        // NAVEGACIÓN ENTRE PASOS
+        // ==========================================
+        function goToStep(stepNum) {
+            if (stepNum === 2 && !getSelectionSummary().hasAnySelection) {
+                showToast('Seleccioná al menos un servicio, promo o retiro.');
+                return;
+            }
+            if (stepNum === 3 && (!state.selectedDateStr || !state.selectedTime)) {
+                showToast('Elegí un día y horario disponible.');
+                return;
+            }
+
+            state.step = stepNum;
+            ['step-1', 'step-2', 'step-3', 'step-success'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+
+            if (stepNum === 1) {
+                document.getElementById('step-1').classList.remove('hidden');
+                renderStep1();
+            } else if (stepNum === 2) {
+                document.getElementById('step-2').classList.remove('hidden');
+                renderCalendar();
+                renderTimeSlots();
+            } else if (stepNum === 3) {
+                document.getElementById('step-3').classList.remove('hidden');
+                renderSummaryStep3();
+            } else if (stepNum === 4) {
+                document.getElementById('step-success').classList.remove('hidden');
+            }
+
+            const progressContainer = document.getElementById('progress-container');
+            progressContainer.classList.toggle('hidden', stepNum === 4);
+
+            const pct = stepNum === 1 ? '33.33%' : stepNum === 2 ? '66.66%' : '100%';
+            document.getElementById('progress-bar').style.width = pct;
+
+            ['step-label-1', 'step-label-2', 'step-label-3'].forEach((id, idx) => {
+                const el = document.getElementById(id);
+                el.className = (idx + 1 <= stepNum) ? 'text-ink font-semibold' : '';
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderSummaryStep3() {
+            const sum = getSelectionSummary();
+            document.getElementById('summary-duration').textContent = formatDuration(sum.totalDuration);
+
+            const promoRow = document.getElementById('summary-promo-row');
+            if (sum.promo) {
+                promoRow.classList.remove('hidden');
+                document.getElementById('summary-promo').textContent = `${sum.promo.title} (${formatPrice(sum.promo.price)})`;
+            } else {
+                promoRow.classList.add('hidden');
+            }
+
+            const serviceRow = document.getElementById('summary-service-row');
+            if (sum.chosenServices.length) {
+                serviceRow.classList.remove('hidden');
+                document.getElementById('summary-service').textContent = sum.chosenServices.map(s => s.name).join(', ');
+            } else {
+                serviceRow.classList.add('hidden');
+            }
+
+            const extrasRow = document.getElementById('summary-cejas-extras-row');
+            if (sum.chosenExtras.length) {
+                extrasRow.classList.remove('hidden');
+                document.getElementById('summary-cejas-extras').textContent = sum.chosenExtras.map(e => e.name).join(', ');
+            } else {
+                extrasRow.classList.add('hidden');
+            }
+
+            const retiroRow = document.getElementById('summary-retiro-row');
+            if (sum.retiro) {
+                retiroRow.classList.remove('hidden');
+                document.getElementById('summary-retiro').textContent = `${sum.retiro.name} (+${formatPrice(sum.retiro.price)})`;
+            } else {
+                retiroRow.classList.add('hidden');
+            }
+
+            document.getElementById('summary-datetime').textContent = `${formatDateHuman(state.selectedDateStr)} • ${state.selectedTime} hs`;
+            document.getElementById('summary-total').textContent = formatPrice(sum.totalPrice);
+        }
+
+        // ==========================================
+        // CONFIRMACIÓN Y WHATSAPP
+        // ==========================================
+        function buildWhatsAppUrl(ticket) {
+            const lines = [
+                `Hola MOZURI NAILS! Quiero confirmar mi reserva *${ticket.code}*:`,
+                `• Clienta: ${ticket.clientName}`,
+                `• WhatsApp: ${ticket.clientPhone}`,
+                `• Fecha y hora: ${formatDateHuman(ticket.dateStr)} a las ${ticket.time} hs (${formatDuration(ticket.duration)})`
+            ];
+            if (ticket.promoTitle) lines.push(`• Promo del Mes: ${ticket.promoTitle}`);
+            if (ticket.servicesText) lines.push(`• Tratamiento: ${ticket.servicesText}`);
+            if (ticket.extrasText) lines.push(`• Extras Cejas: ${ticket.extrasText}`);
+            if (ticket.retiroText) lines.push(`• Retiro: ${ticket.retiroText}`);
+            if (ticket.notes) lines.push(`• Diseño / Notas: ${ticket.notes}`);
+            lines.push(`• Total estimado: ${formatPrice(ticket.totalPrice)}`);
+
+            return `https://wa.me/${STUDIO_WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`;
+        }
+
+        function confirmBooking(event) {
+            event.preventDefault();
+            const clientName = document.getElementById('client-name').value.trim();
+            const clientPhone = document.getElementById('client-phone').value.trim();
+            const notes = document.getElementById('client-notes').value.trim();
+
+            if (!clientName || !clientPhone) {
+                showToast('Completá tu nombre y WhatsApp.');
+                return;
+            }
+
+            const sum = getSelectionSummary();
+            const code = `#MZ-${Math.floor(1000 + Math.random() * 9000)}`;
+
+            const ticket = {
+                id: 'bk_' + Date.now(),
+                code,
+                clientName,
+                clientPhone,
+                notes,
+                dateStr: state.selectedDateStr,
+                time: state.selectedTime,
+                duration: sum.totalDuration || 60,
+                totalPrice: sum.totalPrice,
+                promoTitle: sum.promo ? sum.promo.title : '',
+                servicesText: sum.chosenServices.map(s => s.name).join(', '),
+                extrasText: sum.chosenExtras.map(e => e.name).join(', '),
+                retiroText: sum.retiro ? sum.retiro.name : '',
+                status: 'confirmed'
+            };
+
+            state.lastTicket = ticket;
+            saveBookings([ticket, ...state.bookings]);
+
+            // Poblar comprobante
+            document.getElementById('ticket-code').textContent = `RESERVA ${ticket.code}`;
+            document.getElementById('ticket-name').textContent = ticket.clientName;
+
+            const tPromoRow = document.getElementById('ticket-promo-row');
+            if (ticket.promoTitle) {
+                tPromoRow.classList.remove('hidden');
+                document.getElementById('ticket-promo').textContent = ticket.promoTitle;
+            } else {
+                tPromoRow.classList.add('hidden');
+            }
+
+            const tSrvRow = document.getElementById('ticket-service-row');
+            if (ticket.servicesText) {
+                tSrvRow.classList.remove('hidden');
+                document.getElementById('ticket-service').textContent = ticket.servicesText;
+            } else {
+                tSrvRow.classList.add('hidden');
+            }
+
+            const tExtRow = document.getElementById('ticket-cejas-extras-row');
+            if (ticket.extrasText) {
+                tExtRow.classList.remove('hidden');
+                document.getElementById('ticket-cejas-extras').textContent = ticket.extrasText;
+            } else {
+                tExtRow.classList.add('hidden');
+            }
+
+            const tRetRow = document.getElementById('ticket-retiro-row');
+            if (ticket.retiroText) {
+                tRetRow.classList.remove('hidden');
+                document.getElementById('ticket-retiro').textContent = ticket.retiroText;
+            } else {
+                tRetRow.classList.add('hidden');
+            }
+
+            document.getElementById('ticket-datetime').textContent = `${formatDateHuman(ticket.dateStr)} • ${ticket.time} hs`;
+            document.getElementById('ticket-total').textContent = formatPrice(ticket.totalPrice);
+
+            const waUrl = buildWhatsAppUrl(ticket);
+            document.getElementById('ticket-wa-link').href = waUrl;
+
+            goToStep(4);
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        function resetBookingFlow() {
+            state.selectedPromoId = null;
+            state.selectedServices = [];
+            state.selectedCejasExtras = [];
+            state.selectedRetiroId = null;
+            state.selectedDateStr = null;
+            state.selectedTime = null;
+            document.getElementById('booking-form').reset();
+            setCategoryFilter('all');
+            goToStep(1);
+        }
+
+        // ==========================================
+        // PANEL ADMIN CON PIN 080419
+        // ==========================================
+        function openPinModal() {
+            const input = document.getElementById('admin-pin-input');
+            input.value = '';
+            document.getElementById('pin-modal').classList.remove('hidden');
+            setTimeout(() => input.focus(), 50);
+        }
+
+        function closePinModal() {
+            document.getElementById('pin-modal').classList.add('hidden');
+        }
+
+        function verifyAdminPin() {
+            const val = document.getElementById('admin-pin-input').value.trim();
+            if (val === ADMIN_PIN) {
+                closePinModal();
+                document.getElementById('client-view').classList.add('hidden');
+                document.getElementById('admin-view').classList.remove('hidden');
+                renderAdminPanel();
+                showToast('Acceso concedido al Panel MOZURI.');
+            } else {
+                showToast('PIN incorrecto.');
+            }
+        }
+
+        function exitAdminView() {
+            document.getElementById('admin-view').classList.add('hidden');
+            document.getElementById('client-view').classList.remove('hidden');
+            renderStep1();
+        }
+
+        function renderAdminPanel() {
+            const promosForm = document.getElementById('admin-promos-form');
+            promosForm.innerHTML = state.promos.map((p, i) => `
+                <div class="p-3.5 rounded-2xl bg-rice border border-mist-200 space-y-2">
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-mist-600">Promo #${i + 1}</p>
+                    <input type="text" data-promo-idx="${i}" data-field="title" value="${p.title.replace(/"/g, '&quot;')}"
+                        placeholder="Título de la promo" class="w-full px-3 py-2 rounded-xl bg-white border border-mist-200 text-xs font-semibold">
+                    <input type="text" data-promo-idx="${i}" data-field="desc" value="${(p.desc || '').replace(/"/g, '&quot;')}"
+                        placeholder="Descripción breve" class="w-full px-3 py-2 rounded-xl bg-white border border-mist-200 text-xs">
+                    <div class="grid grid-cols-2 gap-2">
+                        <input type="number" data-promo-idx="${i}" data-field="price" value="${p.price}"
+                            placeholder="Precio" class="px-3 py-2 rounded-xl bg-white border border-mist-200 text-xs">
+                        <input type="number" data-promo-idx="${i}" data-field="duration" value="${p.duration}"
+                            placeholder="Duración (min)" class="px-3 py-2 rounded-xl bg-white border border-mist-200 text-xs">
+                    </div>
+                </div>
+            `).join('');
+
+            const bookingsList = document.getElementById('admin-bookings-list');
+            const activeBookings = state.bookings.filter(b => b.status !== 'cancelled');
+            if (!activeBookings.length) {
+                bookingsList.innerHTML = '<p class="text-xs text-slate-400">No hay turnos activos registrados.</p>';
+                return;
+            }
+
+            bookingsList.innerHTML = activeBookings.map(b => {
+                const detalle = [b.promoTitle, b.servicesText, b.extrasText, b.retiroText].filter(Boolean).join(' • ');
+                return `
+                    <div class="p-3.5 rounded-2xl bg-rice border border-mist-200 flex items-start justify-between gap-3">
+                        <div class="text-xs space-y-0.5">
+                            <p class="font-bold text-ink">${b.code} — ${b.clientName} <span class="font-normal text-slate-500">(${b.clientPhone})</span></p>
+                            <p class="text-mist-600 font-semibold">${formatDateHuman(b.dateStr)} • ${b.time} hs (${formatDuration(b.duration)})</p>
+                            <p class="text-slate-600">${detalle || 'Reserva'}</p>
+                            <p class="font-semibold text-ink">${formatPrice(b.totalPrice)}</p>
+                        </div>
+                        <button type="button" onclick="cancelBooking('${b.id}')"
+                            class="px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-white hover:bg-red-50 text-red-600 border border-red-200 shrink-0 transition-colors">
+                            Cancelar
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function savePromosFromAdmin() {
+            const updated = state.promos.map((p, i) => {
+                const title = document.querySelector(`[data-promo-idx="${i}"][data-field="title"]`)?.value.trim() || p.title;
+                const desc = document.querySelector(`[data-promo-idx="${i}"][data-field="desc"]`)?.value.trim() || '';
+                const price = Number(document.querySelector(`[data-promo-idx="${i}"][data-field="price"]`)?.value || p.price);
+                const duration = Number(document.querySelector(`[data-promo-idx="${i}"][data-field="duration"]`)?.value || p.duration);
+                return { ...p, title, desc, price, duration };
+            });
+            savePromos(updated);
+            showToast('Promos del mes guardadas.');
+        }
+
+        function cancelBooking(bookingId) {
+            const next = state.bookings.map(b => b.id === bookingId ? { ...b, status: 'cancelled' } : b);
+            saveBookings(next);
+            renderAdminPanel();
+            showToast('Turno cancelado y horario liberado.');
+        }
+
+        // Inicialización
+        renderStep1();
+        renderCalendar();
+        renderTimeSlots();
+    </script>
 </body>
 </html>
