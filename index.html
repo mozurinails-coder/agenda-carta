@@ -1532,7 +1532,7 @@
         }
 
         // ==========================================
-        // PANEL DE ADMINISTRACIÓN (PIN 1234)
+        // PANEL DE ADMINISTRACIÓN (PIN 080419)
         // ==========================================
         function openPinModal() {
             document.getElementById('admin-pin-input').value = '';
@@ -1546,7 +1546,7 @@
 
         function verifyAdminPin() {
             const entered = document.getElementById('admin-pin-input').value;
-            if (entered === (appConfig.pin || '1234')) {
+            if (entered === (appConfig.pin || '080419')) {
                 closePinModal();
                 toggleAdminView(true);
             } else {
