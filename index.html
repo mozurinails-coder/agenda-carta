@@ -855,7 +855,7 @@
             }
         }
 
-        async function deleteBookingFromCloud(id) {
+        const deleteBookingFromCloud = async (id) => {
             saveLocalBackups();
             if (!db) return;
             try {
@@ -864,7 +864,7 @@
             } catch (e) {
                 console.error('Error eliminando turno:', e);
             }
-        }
+        };
 
         function confirmBooking(e) {
             e.preventDefault();
