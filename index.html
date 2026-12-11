@@ -474,6 +474,12 @@
                 <button type="button" onclick="switchAdminTab('settings')" id="tab-settings" class="py-2.5 px-2 rounded-xl text-xs font-semibold text-slate-500 hover:text-ink transition-colors">Tarifas &amp; WA</button>
             </div>
 
+            <!-- Estado de sincronización en la nube -->
+            <div id="cloud-status-banner" class="bg-white px-4 py-2.5 rounded-2xl border border-mist-200 flex items-center justify-between text-xs">
+                <span class="text-slate-500 font-medium">Sincronización en la nube:</span>
+                <span id="cloud-status-text" class="font-semibold text-amber-600">Conectando...</span>
+            </div>
+
             <!-- TAB 1: AGENDA -->
             <div id="admin-tab-appointments" class="space-y-4">
                 <div class="bg-white p-4 rounded-2xl border border-mist-200 flex flex-wrap items-center justify-between gap-3">
@@ -748,6 +754,15 @@
         let db = null;
         let auth = null;
         let currentUser = null;
+        let cloudReady = false;
+
+        function setCloudStatus(ok, msg) {
+            cloudReady = ok;
+            const el = document.getElementById('cloud-status-text');
+            if (!el) return;
+            el.textContent = msg;
+            el.className = ok ? 'font-semibold text-emerald-600' : 'font-semibold text-red-600';
+        }
 
         async function initCloudSync() {
             try {
@@ -761,19 +776,22 @@
                 auth = getAuth(app);
                 db = getFirestore(app);
 
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
-                    currentUser = cred.user;
-                } else {
-                    const cred = await signInAnonymously(auth);
-                    currentUser = cred.user;
+                try {
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                        currentUser = cred.user;
+                    } else {
+                        const cred = await signInAnonymously(auth);
+                        currentUser = cred.user;
+                    }
+                } catch (authErr) {
+                    console.warn('Auth anónima no disponible, intentando conexión directa a Firestore:', authErr);
                 }
-
-                if (!currentUser) return;
 
                 // 1. Escuchar configuración pública (tarifas, promos, whatsapp, pin)
                 const configDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'main');
                 onSnapshot(configDocRef, (snap) => {
+                    setCloudStatus(true, '● Conectado en tiempo real');
                     if (snap.exists()) {
                         appConfig = normalizeConfig(snap.data());
                     } else {
@@ -782,11 +800,13 @@
                     refreshUI();
                 }, (err) => {
                     console.error('Error sincronizando configuración:', err);
+                    setCloudStatus(false, '✕ Falta activar Firestore / Reglas en Firebase (' + err.code + ')');
                 });
 
                 // 2. Escuchar turnos y bloqueos en tiempo real desde todos los dispositivos
                 const bookingsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'bookings');
                 onSnapshot(bookingsColRef, (snapshot) => {
+                    setCloudStatus(true, '● Conectado en tiempo real');
                     const list = [];
                     snapshot.forEach((docSnap) => {
                         list.push({ id: docSnap.id, ...docSnap.data() });
@@ -795,9 +815,11 @@
                     refreshUI();
                 }, (err) => {
                     console.error('Error sincronizando turnos:', err);
+                    setCloudStatus(false, '✕ Error Firestore: ' + err.code);
                 });
             } catch (err) {
                 console.error('Error al iniciar conexión en la nube:', err);
+                setCloudStatus(false, '✕ Sin conexión con Firebase');
             }
         }
 
@@ -820,29 +842,31 @@
         }
 
         async function saveConfigToCloud() {
-            if (!db || !currentUser) return;
+            if (!db) return;
             try {
                 const configDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'main');
                 await setDoc(configDocRef, appConfig);
             } catch (e) {
                 console.error('Error guardando configuración:', e);
-                showToast('No se pudo guardar en la nube. Intentá de nuevo.');
+                showToast('Error Firebase (' + (e.code || 'permisos') + '): revisá Firestore.');
             }
         }
 
         async function saveBookingToCloud(entry) {
-            if (!db || !currentUser) return;
+            if (!db) return false;
             try {
                 const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'bookings', entry.id);
                 await setDoc(docRef, entry);
+                return true;
             } catch (e) {
                 console.error('Error guardando turno:', e);
-                showToast('Error al sincronizar el turno en la nube.');
+                showToast('No se pudo guardar en la nube (' + (e.code || 'error') + ').');
+                return false;
             }
         }
 
         async function deleteBookingFromCloud(id) {
-            if (!db || !currentUser) return;
+            if (!db) return;
             try {
                 const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'bookings', id);
                 await deleteDoc(docRef);
