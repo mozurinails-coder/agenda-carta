@@ -88,11 +88,11 @@
             </div>
             <div>
                 <h3 class="font-logo text-lg font-semibold text-ink">Panel MOZURI</h3>
-                <p class="text-xs text-slate-500 mt-1">Ingresá tu PIN de 6 dígitos para administrar turnos y promos</p>
+                <p class="text-xs text-slate-500 mt-1">Ingresá tu PIN de acceso (por defecto: 080419)</p>
             </div>
             <input type="password" id="admin-pin-input" maxlength="6" inputmode="numeric" placeholder="••••••"
                 onkeydown="if(event.key==='Enter') verifyAdminPin()"
-                class="w-full text-center tracking-[0.45em] text-lg font-semibold py-3 px-4 rounded-2xl bg-rice border border-mist-200 focus:outline-none focus:border-mist-500">
+                class="w-full text-center tracking-[0.5em] text-lg font-semibold py-3 px-4 rounded-2xl bg-rice border border-mist-200 focus:outline-none focus:border-mist-500">
             <div class="flex gap-2 pt-1">
                 <button type="button" onclick="closePinModal()" class="flex-1 py-2.5 rounded-xl text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors">Cancelar</button>
                 <button type="button" onclick="verifyAdminPin()" class="flex-1 py-2.5 rounded-xl text-xs font-medium text-white bg-ink hover:bg-mist-600 transition-colors">Entrar</button>
@@ -100,12 +100,13 @@
         </div>
     </div>
 
-    <!-- Header con Emblema MOZURI NAILS -->
+    <!-- Header con Emblema MOZURI NAILS fiel al logo original con nubes asiáticas Kumo y acuarela -->
     <header class="glass-header border-b border-mist-200/80">
         <div class="max-w-xl mx-auto px-4 pt-5 pb-4 flex flex-col items-center text-center relative">
             
             <!-- Emblema Central Fiel al Logotipo -->
             <div onclick="resetBookingFlow()" class="relative inline-flex flex-col items-center cursor-pointer group px-8 py-4 select-none">
+                <!-- Nube de niebla en acuarela gris-azulada de fondo -->
                 <svg viewBox="0 0 300 135" class="absolute inset-0 w-full h-full pointer-events-none opacity-90" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <defs>
                         <radialGradient id="mistWashA" cx="46%" cy="46%" r="52%">
@@ -123,23 +124,29 @@
                     <ellipse cx="172" cy="82" rx="98" ry="42" fill="url(#mistWashB)"/>
                 </svg>
 
+                <!-- Bloque Tipográfico + Nubes Kumo Entrelazadas -->
                 <div class="relative z-10 px-4 pt-3 pb-2">
+                    <!-- Nube Asiática Superior Izquierda (Kumo con espirales concéntricas en azul pizarra #5E7D9A) -->
                     <svg viewBox="0 0 185 78" class="w-40 sm:w-44 h-auto absolute -left-5 -top-4 pointer-events-none transition-transform duration-500 group-hover:-translate-y-0.5" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M16 49C8.5 49 4 44.2 4 38.2C4 33 7.8 29 13 28.4C13.6 22.8 18.2 18.6 24 18.6C25.3 18.6 26.5 18.8 27.6 19.2C30.2 11.4 37.6 6 46.4 6C56.8 6 65.4 13.6 66.8 23.6C68.6 22.9 70.6 22.5 72.8 22.5C81.2 22.5 88 29 88 37.2C88 38.6 87.8 40 87.4 41.2C93.5 39.2 100.8 40.5 106.5 45.2C111.5 49.4 117.5 51.2 124.5 49.5C131 47.9 138 49.5 144 53.5C149 56.8 156 57.2 162 54.5C156.5 59.5 148.5 60.5 141.5 57.2C135.2 54.2 128.5 53.5 121.8 55.2C113.5 57.3 105.5 55.2 98.8 50.2C94.2 46.8 88.5 46.2 83 48.5C78.5 50.4 73.5 51 68.5 51H21C17.8 51 16 50 16 49Z" fill="#5E7D9A"/>
+                        <!-- Espirales interiores tradicionales de nube Kumo -->
                         <path d="M35 26C35 20.8 39.4 16.5 44.8 16.5C49.6 16.5 53.5 20.2 53.5 24.8C53.5 28.6 50.4 31.8 46.5 31.8C43.4 31.8 40.8 29.4 40.8 26.4C40.8 24.1 42.6 22.2 44.9 22.2C46.6 22.2 48 23.5 48 25.1" stroke="#E6EEF5" stroke-width="1.45" stroke-linecap="round"/>
                         <path d="M16 38.5C16 34.8 19.1 31.8 22.9 31.8C26.2 31.8 29 34.4 29 37.6C29 40.2 26.8 42.4 24.1 42.4C22 42.4 20.3 40.8 20.3 38.8" stroke="#E6EEF5" stroke-width="1.35" stroke-linecap="round"/>
                         <path d="M64 36.5C64 32.5 67.4 29.2 71.6 29.2C75.2 29.2 78.2 32 78.2 35.5C78.2 38.4 75.8 40.8 72.8 40.8C70.5 40.8 68.6 39 68.6 36.8" stroke="#E6EEF5" stroke-width="1.35" stroke-linecap="round"/>
                         <path d="M12 46.2H73C81 46.2 88.5 43.2 96 45.8C103.5 48.4 111 53.4 120.5 51.6C128.5 50.1 135.5 50.8 142.5 54.6" stroke="#E6EEF5" stroke-width="1.2" stroke-linecap="round"/>
                     </svg>
 
+                    <!-- MOZURI en Cinzel Negro Tinta (#1C2329) -->
                     <h1 class="relative z-10 font-logo text-2xl sm:text-[28px] font-semibold tracking-[0.20em] leading-none text-ink">
                         MOZURI
                     </h1>
 
+                    <!-- NAILS espaciado en Dorado Arena (#B39B73) -->
                     <p class="relative z-10 font-logo text-[11px] sm:text-xs tracking-[0.58em] text-gold-500 font-semibold mt-2 pl-2">
                         NAILS
                     </p>
 
+                    <!-- Voluta de Nube Asiática Inferior Derecha saliendo en espiral -->
                     <svg viewBox="0 0 115 58" class="w-28 sm:w-32 h-auto absolute -right-5 -bottom-2.5 pointer-events-none transition-transform duration-500 group-hover:translate-x-0.5" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M6 34C18 42 33 43.5 46 37.5C51.5 35 55.5 29.5 56 23.5C56.6 15.8 63 10 71 10C78.8 10 85.2 15.8 86 23.4C92.5 23.6 98 28.5 98 35C98 41.8 92.2 47 84.8 47H34C21.5 47 11.5 41.8 6 34Z" fill="#5E7D9A"/>
                         <path d="M63 24.5C63 19.8 66.8 16 71.5 16C75.6 16 79 19.2 79 23.2C79 26.5 76.2 29.2 72.8 29.2C70.1 29.2 67.9 27.1 67.9 24.5C67.9 22.5 69.5 20.9 71.5 20.9" stroke="#E6EEF5" stroke-width="1.4" stroke-linecap="round"/>
@@ -149,20 +156,15 @@
                 </div>
             </div>
 
+            <!-- Cita Zen breve en cursiva y enlace a Instagram -->
             <p class="font-logo italic text-xs sm:text-sm text-mist-600 mt-1">
                 «En la calma de cada detalle florece la belleza»
             </p>
-            <div class="mt-2.5 flex items-center gap-2">
-                <a href="https://instagram.com/mozuri.nails" target="_blank" rel="noopener noreferrer"
-                   class="inline-flex items-center gap-1.5 text-xs font-medium bg-white/95 hover:bg-mist-100 text-ink px-3.5 py-1.5 rounded-full border border-mist-200 transition-colors shadow-sm">
-                    <svg class="w-3.5 h-3.5 text-mist-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-                    <span>@mozuri.nails</span>
-                </a>
-                <button type="button" onclick="openPinModal()"
-                    class="inline-flex items-center gap-1 text-[11px] font-medium bg-white/80 hover:bg-mist-100 text-slate-600 px-3 py-1.5 rounded-full border border-mist-200 transition-colors shadow-sm">
-                    <span>Panel</span>
-                </button>
-            </div>
+            <a href="https://instagram.com/mozuri.nails" target="_blank" rel="noopener noreferrer"
+               class="mt-2.5 inline-flex items-center gap-1.5 text-xs font-medium bg-white/95 hover:bg-mist-100 text-ink px-3.5 py-1.5 rounded-full border border-mist-200 transition-colors shadow-sm">
+                <svg class="w-3.5 h-3.5 text-mist-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                <span>@mozuri.nails</span>
+            </a>
         </div>
     </header>
 
@@ -188,6 +190,7 @@
 
             <!-- PASO 1: CATÁLOGO DE SERVICIOS Y RETIROS -->
             <section id="step-1" class="space-y-5">
+                <!-- Aviso sutil: Nail Art y 3D sin cargo extra -->
                 <div class="watercolor-card rounded-2xl p-4 border border-mist-200/90 shadow-sm flex items-start gap-3">
                     <div class="w-8 h-8 rounded-full bg-mist-100 text-mist-600 flex items-center justify-center shrink-0 mt-0.5">
                         <svg class="w-4 h-4 text-gold-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 10.7l-5 3.6 1.9 5.7-4.9-3.5-4.9 3.5 1.9-5.7-5-3.6 6.1-1.9L12 3z"/></svg>
@@ -210,7 +213,7 @@
                     <button type="button" onclick="setCategoryFilter('retiros')" id="cat-btn-retiros" class="cat-filter-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold bg-white text-slate-600 border border-mist-200 hover:bg-mist-50 transition-all">Retiros</button>
                 </div>
 
-                <!-- Sección Promos del Mes -->
+                <!-- Sección Promos del Mes (3 combos/promociones editables por mes) -->
                 <div id="promos-section" class="watercolor-card rounded-3xl p-4 sm:p-5 border border-gold-400/75 shadow-sm space-y-3">
                     <div class="flex items-center justify-between">
                         <div>
@@ -230,7 +233,7 @@
                     <div id="services-list" class="space-y-2.5"></div>
                 </div>
 
-                <!-- Extras exclusivos para Diseño y Perfilado de Cejas -->
+                <!-- Extras exclusivos para Diseño y Perfilado de Cejas (visibles al seleccionar Diseño y Perfilado) -->
                 <div id="cejas-extras-section" class="hidden bg-white rounded-3xl p-4 sm:p-5 border border-gold-400/70 shadow-sm space-y-3 transition-all">
                     <div class="flex items-center justify-between">
                         <div>
@@ -486,11 +489,8 @@
     </main>
 
     <script>
-        // ==========================================
-        // CONFIGURACIÓN Y DATOS INICIALES
-        // ==========================================
         const ADMIN_PIN = '080419';
-        const STUDIO_WHATSAPP = '5492990000000'; // Reemplazar con el número de WhatsApp del estudio
+        const STUDIO_WHATSAPP = '5492990000000';
 
         const SERVICES = [
             { id: 'semi', name: 'Esmaltado Semipermanente', cat: 'manos', price: 18000, duration: 100, desc: 'Preparación de cutícula, nivelación y color con diseño incluido.' },
@@ -533,7 +533,7 @@
             selectedPromoId: null,
             selectedCejasExtras: [],
             selectedRetiroId: null,
-            currentMonth: new Date(2026, 11, 1), // Diciembre 2026
+            currentMonth: new Date(2026, 11, 1),
             selectedDateStr: null,
             selectedTime: null,
             lastTicket: null,
@@ -571,9 +571,6 @@
             localStorage.setItem(STORAGE_KEYS.BOOKINGS, JSON.stringify(list));
         }
 
-        // ==========================================
-        // UTILIDADES
-        // ==========================================
         function showToast(message) {
             const toast = document.getElementById('toast');
             const msgEl = document.getElementById('toast-message');
@@ -620,9 +617,6 @@
             return dt.toLocaleDateString('es-AR', { weekday: 'short', day: 'numeric', month: 'short' });
         }
 
-        // ==========================================
-        // CÁLCULOS DE SELECCIÓN
-        // ==========================================
         function getSelectionSummary() {
             let totalPrice = 0;
             let totalDuration = 0;
@@ -671,9 +665,6 @@
             };
         }
 
-        // ==========================================
-        // RENDERIZADO PASO 1
-        // ==========================================
         function setCategoryFilter(cat) {
             state.categoryFilter = cat;
             document.querySelectorAll('.cat-filter-btn').forEach(btn => {
@@ -725,7 +716,6 @@
         function renderStep1() {
             const cat = state.categoryFilter;
 
-            // Promos del mes
             const promosSection = document.getElementById('promos-section');
             promosSection.classList.toggle('hidden', cat !== 'all');
             const promosList = document.getElementById('promos-list');
@@ -744,7 +734,6 @@
                 `;
             }).join('');
 
-            // Servicios principales
             const mainWrapper = document.getElementById('main-services-wrapper');
             const filteredServices = cat === 'retiros'
                 ? []
@@ -770,7 +759,6 @@
                 `;
             }).join('');
 
-            // Extras de cejas
             const showCejasExtras = state.selectedServices.includes('cejas-diseno') && cat !== 'retiros';
             const cejasExtrasSection = document.getElementById('cejas-extras-section');
             cejasExtrasSection.classList.toggle('hidden', !showCejasExtras);
@@ -790,7 +778,6 @@
                 }).join('');
             }
 
-            // Retiros
             const retirosSection = document.getElementById('retiros-section');
             retirosSection.classList.toggle('hidden', cat !== 'all' && cat !== 'retiros');
             document.getElementById('retiros-list').innerHTML = RETIROS.map(r => {
@@ -807,7 +794,6 @@
                 `;
             }).join('');
 
-            // Barra inferior
             const sum = getSelectionSummary();
             document.getElementById('bar-selection-text').textContent = sum.shortSummary;
             document.getElementById('bar-total-price').textContent = formatPrice(sum.totalPrice);
@@ -815,13 +801,10 @@
             document.getElementById('btn-to-step-2').disabled = !sum.hasAnySelection;
         }
 
-        // ==========================================
-        // PASO 2: CALENDARIO Y FRANJAS HORARIAS
-        // ==========================================
         function getShiftWindowsForDate(dateStr) {
             if (!dateStr) return [];
             const [y, m, d] = dateStr.split('-').map(Number);
-            const dayOfWeek = new Date(y, m - 1, d).getDay(); // 0 = Dom, 6 = Sáb
+            const dayOfWeek = new Date(y, m - 1, d).getDay();
             if (dayOfWeek === 0) return [];
             if (dayOfWeek === 6) {
                 return [
@@ -877,7 +860,7 @@
                 y === minMonth.getFullYear() && m === minMonth.getMonth();
 
             const firstDay = new Date(y, m, 1);
-            const startOffset = (firstDay.getDay() + 6) % 7; // Lunes = 0
+            const startOffset = (firstDay.getDay() + 6) % 7;
             const daysInMonth = new Date(y, m + 1, 0).getDate();
 
             const today = new Date();
@@ -1004,9 +987,6 @@
                 !(state.selectedDateStr && state.selectedTime);
         }
 
-        // ==========================================
-        // NAVEGACIÓN ENTRE PASOS
-        // ==========================================
         function goToStep(stepNum) {
             if (stepNum === 2 && !getSelectionSummary().hasAnySelection) {
                 showToast('Seleccioná al menos un servicio, promo o retiro.');
@@ -1090,9 +1070,6 @@
             document.getElementById('summary-total').textContent = formatPrice(sum.totalPrice);
         }
 
-        // ==========================================
-        // CONFIRMACIÓN Y WHATSAPP
-        // ==========================================
         function buildWhatsAppUrl(ticket) {
             const lines = [
                 `Hola MOZURI NAILS! Quiero confirmar mi reserva *${ticket.code}*:`,
@@ -1144,7 +1121,6 @@
             state.lastTicket = ticket;
             saveBookings([ticket, ...state.bookings]);
 
-            // Poblar comprobante
             document.getElementById('ticket-code').textContent = `RESERVA ${ticket.code}`;
             document.getElementById('ticket-name').textContent = ticket.clientName;
 
@@ -1202,9 +1178,6 @@
             goToStep(1);
         }
 
-        // ==========================================
-        // PANEL ADMIN CON PIN 080419
-        // ==========================================
         function openPinModal() {
             const input = document.getElementById('admin-pin-input');
             input.value = '';
@@ -1298,7 +1271,6 @@
             showToast('Turno cancelado y horario liberado.');
         }
 
-        // Inicialización
         renderStep1();
         renderCalendar();
         renderTimeSlots();
